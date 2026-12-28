@@ -1,0 +1,176 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coinexch - Demo Withdrawal Requests</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#080F1E;color:white;padding:16px}
+.container{max-width:900px;margin:auto}
+.header,.card{background:#111D32;border:1px solid #293A54;border-radius:13px;padding:20px;margin-bottom:18px}
+h2{color:#F5C542;margin-bottom:8px}
+.sub{color:#9EADC3;font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}
+.stat{background:#17243A;padding:15px;border-radius:10px;border:1px solid #34445F}
+.stat strong{display:block;color:#F5C542;font-size:24px;margin-bottom:5px}
+.stat span{font-size:11px;color:#AAB5C5}
+.filter{width:100%;padding:12px;background:#091426;color:white;border:1px solid #34445F;border-radius:8px;margin-bottom:15px}
+.request{background:#091426;border:1px solid #34445F;padding:16px;border-radius:10px;margin-bottom:12px}
+.request h3{color:#F5C542;margin-bottom:10px}
+.request p{font-size:13px;color:#B7C4D8;margin:7px 0;overflow-wrap:anywhere}
+.status{display:inline-block;padding:6px 10px;border-radius:5px;font-size:11px;background:#493C17;color:#F5C542}
+.approved{background:#174B36;color:#6BFFAE}
+.rejected{background:#49302B;color:#FFB29D}
+.actions{display:flex;gap:8px;margin-top:14px}
+button{border:0;border-radius:7px;padding:11px;cursor:pointer;font-weight:bold}
+.actions button{flex:1}
+.approve{background:#187A4A;color:white}
+.reject{background:#B83D3D;color:white}
+.back{background:#263650;color:white;margin-bottom:15px}
+.empty{text-align:center;padding:30px;color:#9EADC3}
+.note{background:#342B17;color:#F5C542;padding:12px;border-radius:8px;font-size:12px;line-height:1.5;margin-top:15px}
+@media(max-width:500px){.stats{grid-template-columns:1fr 1fr}.actions{flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="container">
+
+<button class="back" onclick="location.href='admin-dashboard.html'">← Dashboard</button>
+
+<div class="header">
+<h2>COINEXCH ADMIN</h2>
+<p class="sub">Demo Withdrawal Request Management</p>
+</div>
+
+<div class="stats">
+<div class="stat"><strong id="total">0</strong><span>Total Requests</span></div>
+<div class="stat"><strong id="pending">0</strong><span>Pending</span></div>
+<div class="stat"><strong id="completed">0</strong><span>Reviewed</span></div>
+</div>
+
+<div class="card">
+<h2>Request Management</h2>
+<select class="filter" id="filter" onchange="render()">
+<option value="all">All Requests</option>
+<option value="Pending">Pending</option>
+<option value="Approved">Approved</option>
+<option value="Rejected">Rejected</option>
+</select>
+<div id="list"></div>
+
+<div class="note">
+DEMO MODE: This panel uses fictional sample records only. Status changes are temporary and no real payment or bank transfer is performed.
+</div>
+</div>
+
+</div>
+
+<script>
+const demoRequests=[
+{
+id:"DEMO-1001",
+uid:"DEMO-USER-01",
+amount:500,
+method:"UPI",
+status:"Pending",
+date:"Sample record"
+},
+{
+id:"DEMO-1002",
+uid:"DEMO-USER-02",
+amount:1000,
+method:"Bank Transfer",
+status:"Approved",
+date:"Sample record"
+},
+{
+id:"DEMO-1003",
+uid:"DEMO-USER-03",
+amount:250,
+method:"UPI",
+status:"Rejected",
+date:"Sample record"
+}
+];
+
+function updateStats(){
+document.getElementById("total").textContent=demoRequests.length;
+document.getElementById("pending").textContent=
+demoRequests.filter(x=>x.status==="Pending").length;
+document.getElementById("completed").textContent=
+demoRequests.filter(x=>x.status!=="Pending").length;
+}
+
+function render(){
+const list=document.getElementById("list");
+list.innerHTML="";
+
+const filter=document.getElementById("filter").value;
+const items=demoRequests.filter(x=>filter==="all"||x.status===filter);
+
+if(!items.length){
+list.innerHTML='<div class="empty">No demo requests found.</div>';
+updateStats();
+return;
+}
+
+items.forEach(item=>{
+const box=document.createElement("div");
+box.className="request";
+
+const title=document.createElement("h3");
+title.textContent=item.id;
+
+const details=document.createElement("p");
+details.textContent="User ID: "+item.uid+
+" | Demo Amount: ₹"+item.amount+
+" | Method: "+item.method+
+" | Date: "+item.date;
+
+const status=document.createElement("span");
+status.className="status "+item.status.toLowerCase();
+status.textContent=item.status.toUpperCase();
+
+box.append(title,details,status);
+
+if(item.status==="Pending"){
+const actions=document.createElement("div");
+actions.className="actions";
+
+const approve=document.createElement("button");
+approve.className="approve";
+approve.textContent="Approve Demo";
+
+const reject=document.createElement("button");
+reject.className="reject";
+reject.textContent="Reject Demo";
+
+approve.onclick=()=>changeStatus(item.id,"Approved");
+reject.onclick=()=>changeStatus(item.id,"Rejected");
+
+actions.append(approve,reject);
+box.append(actions);
+}
+
+list.append(box);
+});
+
+updateStats();
+}
+
+function changeStatus(id,status){
+const item=demoRequests.find(x=>x.id===id);
+if(!item)return;
+
+if(!confirm("Change demo request status to "+status+"?"))return;
+
+item.status=status;
+render();
+}
+
+render();
+</script>
+</body>
+</html>
