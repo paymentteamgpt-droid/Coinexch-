@@ -4,170 +4,443 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>COINEXCH - Admin Demo Methods</title>
+<title>Coinexch - Admin Deposit Methods</title>
+
 <style>
 *{box-sizing:border-box;font-family:Arial}
-body{margin:0;background:#07111f;color:white;padding:20px}
+body{
+ margin:0;background:#07111f;color:white;padding:18px
+}
 .container{max-width:650px;margin:auto}
 h2{color:#edc45e}
-.card{background:#101d30;padding:20px;border-radius:13px;margin:16px 0;border:1px solid #34455e}
-input,select{width:100%;padding:13px;margin:8px 0 15px;background:#071426;color:white;border:1px solid #34455e;border-radius:8px}
-button{padding:12px 15px;border:0;border-radius:8px;background:#edc45e;color:#07111f;font-weight:bold;cursor:pointer;margin:4px}
+.card{
+ background:#101d30;padding:20px;border-radius:13px;
+ margin:16px 0;border:1px solid #34455e
+}
+input,select{
+ width:100%;padding:13px;margin:8px 0 15px;
+ background:#071426;color:white;border:1px solid #34455e;
+ border-radius:8px
+}
+button{
+ padding:12px 15px;border:0;border-radius:8px;
+ background:#edc45e;color:#07111f;font-weight:bold;
+ cursor:pointer;margin:4px
+}
+button:disabled{opacity:.5}
 .delete{background:#b94a4a;color:white}
-.method{background:#172840;padding:15px;border-radius:10px;margin:12px 0}
+.method{
+ background:#172840;padding:15px;border-radius:10px;margin:12px 0
+}
 small{color:#aab6c7}
+#message{line-height:1.6;overflow-wrap:anywhere}
+.logout{background:#b94a4a;color:white}
 </style>
 </head>
+
 <body>
 <div class="container">
+
 <h2>COINEXCH</h2>
 <p>Admin Demo Deposit Methods</p>
 
 <div class="card">
+<h3>Admin Verification</h3>
+<p id="authStatus">Checking Admin Login...</p>
+<button class="logout" id="logoutBtn" hidden>Logout</button>
+</div>
+
+<div class="card">
 <h3 id="formTitle">Add Demo Method</h3>
+
 <form id="methodForm">
 <label>Method Name</label>
-<input id="methodName" maxlength="40" placeholder="Example: Demo Method A" required>
+<input id="methodName"
+ maxlength="40"
+ placeholder="Example: Demo Method A"
+ required>
+
 <label>Status</label>
 <select id="methodStatus">
 <option value="active">Active</option>
 <option value="inactive">Inactive</option>
 </select>
-<button type="submit" id="saveBtn">Add Method</button>
-<button type="button" onclick="resetForm()">Cancel</button>
+
+<button type="submit" id="saveBtn" disabled>
+Add Method
+</button>
+
+<button type="button" id="cancelBtn">
+Cancel
+</button>
 </form>
+
 <p id="message"></p>
 </div>
 
 <div class="card">
-<h3>Saved Methods</h3>
-<div id="methodList">Loading...</div>
+<h3>Saved Demo Methods</h3>
+<div id="methodList">Please wait...</div>
 </div>
+
 </div>
 
 <script type="module">
-import {initializeApp}
+
+import { initializeApp }
 from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
 
 import {
- getDatabase,ref,push,set,update,remove,onValue
-} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+ getAuth,
+ onAuthStateChanged,
+ signOut
+}
+from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
 
-const firebaseConfig={
- apiKey:"AIzaSyApnOIYQLSLSLYmKGaZ2hjfd7y892cfHfs",
- authDomain:"coinexch.firebaseapp.com",
- databaseURL:"https://coinexch-default-rtdb.asia-southeast1.firebasedatabase.app",
- projectId:"coinexch",
- storageBucket:"coinexch.firebasestorage.app",
- messagingSenderId:"214577857064",
- appId:"1:214577857064:web:98ed4c24d9cc282a446b1d",
- measurementId:"G-ML4ME9V623"
+import {
+ getDatabase,
+ ref,
+ get,
+ push,
+ set,
+ update,
+ remove,
+ onValue
+}
+from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+
+
+/* FIREBASE CONFIG */
+
+const firebaseConfig = {
+ apiKey: "AIzaSyApnOIYQLSLSLYmKGaZ2hjfd7y892cfHfs",
+ authDomain: "coinexch.firebaseapp.com",
+ databaseURL: "https://coinexch-default-rtdb.asia-southeast1.firebasedatabase.app",
+ projectId: "coinexch",
+ storageBucket: "coinexch.firebasestorage.app",
+ messagingSenderId: "214577857064",
+ appId: "1:214577857064:web:98ed4c24d9cc282a446b1d",
+ measurementId: "G-ML4ME9V623"
 };
 
-const app=initializeApp(firebaseConfig);
-const db=getDatabase(app);
-const methodsRef=ref(db,"demoDepositMethods");
 
-const form=document.getElementById("methodForm");
-const nameInput=document.getElementById("methodName");
-const statusInput=document.getElementById("methodStatus");
-const list=document.getElementById("methodList");
-const message=document.getElementById("message");
+/* ADMIN UID */
 
-let editingId=null;
-let methods={};
+const ADMIN_UID = "9h0uRmrBirfbnuRFsjVnmrMLz283";
+
+
+/* INITIALIZE */
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getDatabase(app);
+
+const methodsRef = ref(db,"demoDepositMethods");
+
+const form = document.getElementById("methodForm");
+const nameInput = document.getElementById("methodName");
+const statusInput = document.getElementById("methodStatus");
+const list = document.getElementById("methodList");
+const message = document.getElementById("message");
+const saveBtn = document.getElementById("saveBtn");
+const authStatus = document.getElementById("authStatus");
+
+let editingId = null;
+let methods = {};
+let authorized = false;
+let stopListening = null;
+
+
+/* MESSAGE */
 
 function say(text,color="#edc45e"){
- message.textContent=text;
- message.style.color=color;
+ message.textContent = text;
+ message.style.color = color;
 }
+
+
+/* SAFE HTML */
 
 function escapeHTML(value){
  return String(value).replace(/[&<>"']/g,c=>({
- "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ "&":"&amp;",
+ "<":"&lt;",
+ ">":"&gt;",
+ '"':"&quot;",
+ "'":"&#39;"
  })[c]);
 }
 
-form.addEventListener("submit",async e=>{
- e.preventDefault();
- const name=nameInput.value.trim();
- const status=statusInput.value;
 
- if(!name)return;
-
- const button=document.getElementById("saveBtn");
- button.disabled=true;
-
- try{
-  if(editingId){
-   await update(ref(db,"demoDepositMethods/"+editingId),{
-    name,status,updatedAt:Date.now()
-   });
-   say("Demo method updated successfully.","#55dd99");
-  }else{
-   const newRef=push(methodsRef);
-   await set(newRef,{
-    name,status,createdAt:Date.now()
-   });
-   say("Demo method added successfully.","#55dd99");
-  }
-  resetForm();
- }catch(error){
-  console.error(error);
-  say("Database error: "+error.message,"#ff7777");
- }finally{
-  button.disabled=false;
- }
-});
+/* RESET FORM */
 
 function resetForm(){
- editingId=null;
+ editingId = null;
  form.reset();
- document.getElementById("formTitle").textContent="Add Demo Method";
- document.getElementById("saveBtn").textContent="Add Method";
+
+ document.getElementById("formTitle").textContent =
+ "Add Demo Method";
+
+ saveBtn.textContent = "Add Method";
 }
 
-window.editMethod=id=>{
- const item=methods[id];
- if(!item)return;
- editingId=id;
- nameInput.value=item.name;
- statusInput.value=item.status;
- document.getElementById("formTitle").textContent="Edit Demo Method";
- document.getElementById("saveBtn").textContent="Save Changes";
- window.scrollTo(0,0);
-};
 
-window.deleteMethod=async id=>{
- if(!confirm("Delete this demo method?"))return;
- try{
-  await remove(ref(db,"demoDepositMethods/"+id));
-  say("Method deleted.","#55dd99");
- }catch(error){
-  say("Delete failed: "+error.message,"#ff7777");
+/* ADMIN AUTHENTICATION */
+
+onAuthStateChanged(auth,async user=>{
+
+ authorized = false;
+ saveBtn.disabled = true;
+
+ if(stopListening){
+  stopListening();
+  stopListening = null;
  }
-};
 
-onValue(methodsRef,snapshot=>{
- methods=snapshot.val()||{};
- const entries=Object.entries(methods);
-
- if(!entries.length){
-  list.innerHTML="<p>No demo methods added.</p>";
+ if(!user){
+  authStatus.textContent = "Not logged in. Redirecting...";
+  setTimeout(()=>{
+   window.location.replace("admin-login.html");
+  },1200);
   return;
  }
 
- list.innerHTML=entries.map(([id,item])=>`
- <div class="method">
-  <strong>${escapeHTML(item.name||"Unnamed method")}</strong>
-  <p><small>Status: ${escapeHTML(item.status||"inactive")}</small></p>
-  <button onclick="editMethod('${id}')">Edit</button>
-  <button class="delete" onclick="deleteMethod('${id}')">Delete</button>
- </div>
- `).join("");
-},error=>{
- list.textContent="Could not load methods: "+error.message;
+ if(user.uid !== ADMIN_UID){
+  authStatus.textContent = "Unauthorized Admin Account.";
+
+  await signOut(auth);
+
+  setTimeout(()=>{
+   window.location.replace("admin-login.html");
+  },1500);
+
+  return;
+ }
+
+ try{
+
+  const adminRef = ref(db,"adminUids/"+user.uid);
+  const adminSnapshot = await get(adminRef);
+
+  if(adminSnapshot.val() !== true){
+   authStatus.textContent =
+   "Admin UID is not authorized in Database.";
+
+   await signOut(auth);
+
+   setTimeout(()=>{
+    window.location.replace("admin-login.html");
+   },2000);
+
+   return;
+  }
+
+  authorized = true;
+
+  authStatus.textContent =
+  "Admin verified successfully.";
+
+  authStatus.style.color = "#55dd99";
+
+  saveBtn.disabled = false;
+
+  loadMethods();
+
+ }catch(error){
+
+  console.error(error);
+
+  authStatus.textContent =
+  "Admin verification failed: "+error.message;
+
+  say("Database verification error: "+error.message,
+  "#ff7777");
+ }
+
 });
+
+
+/* LOAD METHODS */
+
+function loadMethods(){
+
+ if(stopListening) stopListening();
+
+ stopListening = onValue(methodsRef,snapshot=>{
+
+  methods = snapshot.val() || {};
+
+  const entries = Object.entries(methods);
+
+  if(!entries.length){
+   list.innerHTML = "<p>No demo methods added.</p>";
+   return;
+  }
+
+  list.innerHTML = entries.map(([id,item])=>`
+
+   <div class="method">
+
+    <strong>${escapeHTML(item.name || "Unnamed method")}</strong>
+
+    <p>
+    <small>
+    Status: ${escapeHTML(item.status || "inactive")}
+    </small>
+    </p>
+
+    <button data-edit="${escapeHTML(id)}">
+    Edit
+    </button>
+
+    <button class="delete" data-delete="${escapeHTML(id)}">
+    Delete
+    </button>
+
+   </div>
+
+  `).join("");
+
+ },error=>{
+
+  list.textContent = "Could not load: "+error.message;
+
+ });
+
+}
+
+
+/* ADD / UPDATE */
+
+form.addEventListener("submit",async e=>{
+
+ e.preventDefault();
+
+ if(!authorized || !auth.currentUser){
+  say("Admin verification required.","#ff7777");
+  return;
+ }
+
+ const name = nameInput.value.trim();
+ const status = statusInput.value;
+
+ if(!name) return;
+
+ saveBtn.disabled = true;
+
+ try{
+
+  if(editingId){
+
+   await update(
+    ref(db,"demoDepositMethods/"+editingId),
+    {
+     name,
+     status,
+     updatedAt:Date.now()
+    }
+   );
+
+   say("Demo method updated successfully.","#55dd99");
+
+  }else{
+
+   const newRef = push(methodsRef);
+
+   await set(newRef,{
+    name,
+    status,
+    createdAt:Date.now()
+   });
+
+   say("Demo method added successfully.","#55dd99");
+
+  }
+
+  resetForm();
+
+ }catch(error){
+
+  console.error(error);
+
+  say("Database error: "+error.message,"#ff7777");
+
+ }finally{
+
+  saveBtn.disabled = !authorized;
+
+ }
+
+});
+
+
+/* EDIT / DELETE BUTTONS */
+
+list.addEventListener("click",async e=>{
+
+ const editId = e.target.dataset.edit;
+ const deleteId = e.target.dataset.delete;
+
+ if(!authorized) return;
+
+ if(editId){
+
+  const item = methods[editId];
+
+  if(!item) return;
+
+  editingId = editId;
+
+  nameInput.value = item.name || "";
+  statusInput.value = item.status || "inactive";
+
+  document.getElementById("formTitle").textContent =
+  "Edit Demo Method";
+
+  saveBtn.textContent = "Save Changes";
+
+  window.scrollTo({top:0,behavior:"smooth"});
+
+ }
+
+ if(deleteId){
+
+  if(!confirm("Delete this demo method?")) return;
+
+  try{
+
+   await remove(ref(db,"demoDepositMethods/"+deleteId));
+
+   say("Demo method deleted.","#55dd99");
+
+  }catch(error){
+
+   say("Delete failed: "+error.message,"#ff7777");
+
+  }
+
+ }
+
+});
+
+
+/* CANCEL */
+
+document.getElementById("cancelBtn")
+.addEventListener("click",()=>{
+ resetForm();
+ say("");
+});
+
+
+/* LOGOUT */
+
+document.getElementById("logoutBtn")
+.addEventListener("click",async()=>{
+ await signOut(auth);
+ window.location.replace("admin-login.html");
+});
+
 </script>
 </body>
 </html>
