@@ -1,0 +1,135 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo Service Request</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:18px;background:#080F1E;color:white;font-family:Arial}
+.container{max-width:600px;margin:auto}
+.card{background:#111D32;border:1px solid #34445F;border-radius:13px;padding:20px;margin-bottom:18px}
+h2{color:#F5C542}
+label{display:block;margin:15px 0 7px;color:#B7C4D8;font-size:13px}
+input,textarea,select{width:100%;padding:13px;background:#091426;color:white;border:1px solid #34445F;border-radius:8px}
+button{padding:13px;border:0;border-radius:8px;background:#F5C542;font-weight:bold;width:100%;margin-top:16px}
+.request{padding:13px;background:#091426;border-radius:9px;margin-top:10px;border:1px solid #34445F}
+.small{color:#9EADC3;font-size:12px}
+</style>
+</head>
+<body>
+<div class="container">
+<div class="card">
+<h2>Demo Service Request</h2>
+<p class="small">Submit and track your service requests.</p>
+<div id="loginInfo">Checking login...</div>
+</div>
+
+<div class="card">
+<h3>Create New Request</h3>
+<form id="requestForm">
+<label>Request Subject</label>
+<input id="subject" maxlength="100" required>
+<label>Request Description</label>
+<textarea id="description" rows="4" maxlength="1000" required></textarea>
+<button id="submitBtn">Submit Request</button>
+</form>
+<p id="message" class="small"></p>
+</div>
+
+<div class="card">
+<h3>My Request History</h3>
+<div id="history">Loading...</div>
+</div>
+</div>
+
+<script type="module">
+import{initializeApp}from"https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import{getAuth,onAuthStateChanged}from"https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+import{getDatabase,ref,push,set,onValue}from"https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+
+const firebaseConfig={
+apiKey:"AIzaSyApnOIYQLSLSLYmKGaZ2hjfd7y892cfHfs",
+authDomain:"coinexch.firebaseapp.com",
+databaseURL:"https://coinexch-default-rtdb.asia-southeast1.firebasedatabase.app",
+projectId:"coinexch",
+storageBucket:"coinexch.firebasestorage.app",
+messagingSenderId:"214577857064",
+appId:"1:214577857064:web:98ed4c24d9cc282a446b1d"
+};
+
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getDatabase(app);
+
+let currentUser=null;
+
+onAuthStateChanged(auth,user=>{
+if(!user){location.href="login.html";return;}
+currentUser=user;
+document.getElementById("loginInfo").textContent="Logged in: "+user.email;
+loadHistory();
+});
+
+document.getElementById("requestForm").addEventListener("submit",async e=>{
+e.preventDefault();
+if(!currentUser)return;
+
+const btn=document.getElementById("submitBtn");
+const msg=document.getElementById("message");
+btn.disabled=true;
+
+try{
+const requestRef=push(ref(db,"demoServiceRequests"));
+await set(requestRef,{
+uid:currentUser.uid,
+subject:document.getElementById("subject").value.trim(),
+description:document.getElementById("description").value.trim(),
+status:"Pending",
+createdAt:Date.now()
+});
+msg.textContent="Request submitted. ID: "+requestRef.key;
+e.target.reset();
+}catch(error){
+msg.textContent="Error: "+error.message;
+}finally{
+btn.disabled=false;
+}
+});
+
+function loadHistory(){
+onValue(ref(db,"demoServiceRequests"),snapshot=>{
+const history=document.getElementById("history");
+history.innerHTML="";
+let found=false;
+
+snapshot.forEach(child=>{
+const item=child.val();
+if(item.uid!==currentUser.uid)return;
+found=true;
+
+const box=document.createElement("div");
+box.className="request";
+const title=document.createElement("b");
+title.textContent=item.subject;
+const id=document.createElement("p");
+id.className="small";
+id.textContent="ID: "+child.key;
+const status=document.createElement("p");
+status.textContent="Status: "+item.status;
+const desc=document.createElement("p");
+desc.className="small";
+desc.textContent=item.description;
+box.append(title,id,status,desc);
+history.append(box);
+});
+
+if(!found)history.textContent="No requests yet.";
+},error=>{
+document.getElementById("history").textContent=error.message;
+});
+}
+</script>
+</body>
+</html>
