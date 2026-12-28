@@ -1,0 +1,187 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coinexch - Login</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:#071426;
+  color:white;
+  font-family:Arial,sans-serif;
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+.container{
+  width:100%;
+  max-width:390px;
+  background:#10233c;
+  border:1px solid #b89546;
+  border-radius:16px;
+  padding:30px 24px;
+}
+.logo{
+  text-align:center;
+  color:#e8bd60;
+  font-size:32px;
+  font-weight:bold;
+  margin-bottom:10px;
+}
+.subtitle{
+  text-align:center;
+  color:#aebbd0;
+  margin-bottom:28px;
+}
+h2{text-align:center;margin-bottom:22px}
+label{display:block;margin:14px 0 8px}
+input{
+  width:100%;
+  padding:14px;
+  border-radius:8px;
+  border:1px solid #344966;
+  background:#071426;
+  color:white;
+  outline:none;
+}
+button{
+  width:100%;
+  padding:14px;
+  margin-top:20px;
+  background:#d9ae52;
+  color:#071426;
+  border:0;
+  border-radius:8px;
+  font-weight:bold;
+  font-size:16px;
+  cursor:pointer;
+}
+.links{
+  text-align:center;
+  margin-top:20px;
+  line-height:2;
+}
+a{color:#e8bd60;text-decoration:none}
+#message{
+  margin-top:15px;
+  text-align:center;
+  font-size:14px;
+  color:#ffcc75;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<div class="logo">COINEXCH</div>
+<div class="subtitle">Your Digital Exchange </div>
+
+<h2>Welcome Back</h2>
+
+<form id="loginForm">
+
+<label>Email Address</label>
+<input type="email" id="email"
+placeholder="Enter your email" required>
+
+<label>Password</label>
+<input type="password" id="password"
+placeholder="Enter password" required>
+
+<button type="submit" id="loginBtn">LOGIN</button>
+
+</form>
+
+<div id="message"></div>
+
+<div class="links">
+<a href="#" id="forgot">Forgot Password?</a>
+<br>
+Don't have an account?
+<a href="signup.html">Create Account</a>
+</div>
+
+</div>
+
+<script type="module">
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+
+import {
+getAuth,
+signInWithEmailAndPassword,
+sendPasswordResetEmail
+}
+from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+
+// Replace with your Firebase project configuration
+const firebaseConfig = {
+  apiKey: "AIzaSyApnOIYQLSLSLYmKGaZ2hjfd7y892cfHfs",
+  authDomain: "coinexch.firebaseapp.com",
+  databaseURL: "https://coinexch-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "coinexch",
+  storageBucket: "coinexch.firebasestorage.app",
+  messagingSenderId: "214577857064",
+  appId: "1:214577857064:web:98ed4c24d9cc282a446b1d",
+  measurementId: "G-ML4ME9V623"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+const message = document.getElementById("message");
+
+document.getElementById("loginForm")
+.addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+
+  try {
+    document.getElementById("loginBtn").disabled = true;
+
+    const result = await signInWithEmailAndPassword(
+      auth, email, password
+    );
+
+    message.textContent = "Login successful!";
+
+    // Temporary demo destination
+    window.location.href = "user-dashboard.html";
+
+  } catch(error) {
+    message.textContent = error.message;
+  } finally {
+    document.getElementById("loginBtn").disabled = false;
+  }
+});
+
+document.getElementById("forgot")
+.addEventListener("click", async (e) => {
+  e.preventDefault();
+
+  const email = document.getElementById("email").value.trim();
+
+  if(!email){
+    message.textContent = "Enter your email address first.";
+    return;
+  }
+
+  try{
+    await sendPasswordResetEmail(auth,email);
+    message.textContent = "Password reset email sent.";
+  }catch(error){
+    message.textContent = error.message;
+  }
+});
+</script>
+
+</body>
+</html>
