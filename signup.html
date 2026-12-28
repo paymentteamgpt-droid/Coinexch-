@@ -4,525 +4,199 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Coinexch | Create Account</title>
-
-<link rel="stylesheet"
-href="https://cdn.jsdelivr.net/npm/intl-tel-input@25.3.1/build/css/intlTelInput.css">
-
+<title>Coinexch Signup</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@25.3.1/build/css/intlTelInput.css">
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: Arial, sans-serif;
-}
-
-body {
-    background: #07111f;
-    color: white;
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-}
-
-.container {
-    width: 100%;
-    max-width: 440px;
-    background: #101d30;
-    padding: 30px 24px;
-    border: 1px solid #b89442;
-    border-radius: 16px;
-    box-shadow: 0 10px 40px #0008;
-}
-
-.logo {
-    text-align: center;
-    font-size: 30px;
-    font-weight: bold;
-    color: #e9bd55;
-    margin-bottom: 8px;
-}
-
-.subtitle {
-    text-align: center;
-    color: #aab6c7;
-    font-size: 13px;
-    margin-bottom: 25px;
-}
-
-h2 {
-    text-align: center;
-    margin-bottom: 22px;
-    font-size: 21px;
-}
-
-.field {
-    margin-bottom: 16px;
-}
-
-label {
-    display: block;
-    margin-bottom: 7px;
-    font-size: 13px;
-    color: #d7dfeb;
-}
-
-input, select {
-    width: 100%;
-    padding: 14px;
-    background: #071426;
-    border: 1px solid #30445e;
-    border-radius: 8px;
-    outline: none;
-    color: white;
-    font-size: 14px;
-}
-
-input:focus, select:focus {
-    border-color: #e9bd55;
-}
-
-input::placeholder {
-    color: #77869b;
-}
-
-.iti {
-    width: 100%;
-}
-
-.iti__country-list {
-    background: #101d30;
-    color: white;
-    border: 1px solid #b89442;
-    max-width: 300px;
-}
-
-.iti__country:hover,
-.iti__active {
-    background: #263951 !important;
-}
-
-.password-box {
-    position: relative;
-}
-
-.password-box input {
-    padding-right: 65px;
-}
-
-.toggle {
-    position: absolute;
-    right: 12px;
-    top: 14px;
-    color: #e9bd55;
-    cursor: pointer;
-    font-size: 12px;
-}
-
-button {
-    width: 100%;
-    padding: 15px;
-    border: none;
-    border-radius: 8px;
-    background: linear-gradient(135deg,#f4d47b,#bd9134);
-    color: #101827;
-    font-size: 15px;
-    font-weight: bold;
-    cursor: pointer;
-    margin-top: 8px;
-}
-
-button:disabled {
-    opacity: .6;
-    cursor: not-allowed;
-}
-
-#message {
-    font-size: 13px;
-    text-align: center;
-    margin-top: 15px;
-    line-height: 1.5;
-}
-
-.login {
-    text-align: center;
-    margin-top: 22px;
-    color: #aab6c7;
-    font-size: 14px;
-}
-
-.login a {
-    color: #e9bd55;
-    text-decoration: none;
-    font-weight: bold;
-}
-
-.footer {
-    text-align: center;
-    color: #64748b;
-    font-size: 11px;
-    margin-top: 22px;
-}
+*{box-sizing:border-box;font-family:Arial;margin:0;padding:0}
+body{background:#07111f;color:white;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.container{width:100%;max-width:430px;background:#101d30;border:1px solid #bd963f;border-radius:15px;padding:28px 23px}
+.logo{text-align:center;color:#edc45e;font-size:30px;font-weight:bold}
+.subtitle{text-align:center;color:#aab6c7;margin:9px 0 25px;font-size:13px}
+h2{text-align:center;margin-bottom:22px}
+.field{margin-bottom:16px}
+label{display:block;margin-bottom:7px;font-size:13px;color:#dce3ed}
+input{width:100%;padding:14px;background:#071426;border:1px solid #34455e;border-radius:8px;color:white;outline:none}
+input:focus{border-color:#edc45e}
+.iti{width:100%}
+.iti__country-list{background:#101d30;color:white;max-width:300px}
+.iti__country:hover{background:#30415a}
+.password{position:relative}
+.password input{padding-right:65px}
+.toggle{position:absolute;right:12px;top:15px;color:#edc45e;font-size:12px;cursor:pointer}
+button{width:100%;padding:15px;background:linear-gradient(135deg,#f2d27b,#bd9037);border:0;border-radius:8px;color:#101827;font-weight:bold;font-size:15px;cursor:pointer}
+button:disabled{opacity:.6}
+#message{text-align:center;margin-top:15px;font-size:13px;line-height:1.5}
+.login{text-align:center;margin-top:22px;color:#aab6c7;font-size:14px}
+.login a{color:#edc45e;text-decoration:none}
+.footer{text-align:center;margin-top:20px;color:#75849a;font-size:11px}
 </style>
 </head>
-
 <body>
-
 <div class="container">
+<div class="logo">COINEXCH</div>
+<div class="subtitle">Demo Account Registration</div>
+<h2>Create Account</h2>
 
-    <div class="logo">COINEXCH</div>
+<form id="signupForm">
+<div class="field">
+<label>Full Name</label>
+<input id="name" type="text" placeholder="Enter full name" required>
+</div>
 
-    <div class="subtitle">
-        Secure Demo Account Registration
-    </div>
+<div class="field">
+<label>Email Address</label>
+<input id="email" type="email" placeholder="Enter email address" required>
+</div>
 
-    <h2>Create Your Account</h2>
+<div class="field">
+<label>Country / Mobile Number</label>
+<input id="mobile" type="tel" placeholder="Enter mobile number" required>
+</div>
 
-    <form id="signupForm">
+<div class="field">
+<label>Password</label>
+<div class="password">
+<input id="password" type="password" minlength="8" placeholder="Create password" required>
+<span class="toggle" onclick="togglePass('password',this)">SHOW</span>
+</div>
+</div>
 
-        <div class="field">
-            <label>Full Name</label>
-            <input type="text" id="name"
-            placeholder="Enter your full name"
-            autocomplete="name" required>
-        </div>
+<div class="field">
+<label>Confirm Password</label>
+<div class="password">
+<input id="confirmPassword" type="password" placeholder="Confirm password" required>
+<span class="toggle" onclick="togglePass('confirmPassword',this)">SHOW</span>
+</div>
+</div>
 
-        <div class="field">
-            <label>Email Address</label>
-            <input type="email" id="email"
-            placeholder="Enter your email address"
-            autocomplete="email" required>
-        </div>
+<button type="submit" id="createBtn">CREATE ACCOUNT</button>
+<div id="message" role="status"></div>
+</form>
 
-        <div class="field">
-            <label>Select Country</label>
-            <input type="tel" id="mobile"
-            placeholder="Enter mobile number"
-            autocomplete="tel" required>
-        </div>
-
-        <div class="field">
-            <label>Password</label>
-            <div class="password-box">
-                <input type="password" id="password"
-                placeholder="Create password"
-                autocomplete="new-password"
-                minlength="8" required>
-                <span class="toggle"
-                onclick="togglePassword('password',this)">
-                SHOW</span>
-            </div>
-        </div>
-
-        <div class="field">
-            <label>Confirm Password</label>
-            <div class="password-box">
-                <input type="password" id="confirmPassword"
-                placeholder="Confirm password"
-                autocomplete="new-password" required>
-                <span class="toggle"
-                onclick="togglePassword('confirmPassword',this)">
-                SHOW</span>
-            </div>
-        </div>
-
-        <button type="submit" id="createBtn">
-            CREATE ACCOUNT
-        </button>
-
-        <div id="message" role="status"></div>
-
-    </form>
-
-    <div class="login">
-        Already have an account?
-        <a href="user.html">Login</a>
-    </div>
-
-    <div class="footer">
-        Coinexch Demo Platform
-    </div>
-
+<div class="login">Already have an account? <a href="login.html">Login</a></div>
+<div class="footer">Coinexch Demo Platform</div>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@25.3.1/build/js/intlTelInput.min.js"></script>
 
 <script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import {getAuth,createUserWithEmailAndPassword,updateProfile} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+import {getDatabase,ref,set,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
 
-import { initializeApp }
-from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
-
-import {
-    getAuth,
-    createUserWithEmailAndPassword,
-    updateProfile
-} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
-
-import {
-    getDatabase,
-    ref,
-    set,
-    serverTimestamp
-} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
-
-
-/* FIREBASE CONFIGURATION */
-
-const firebaseConfig = {
-  apiKey: "AIzaSyApnOIYQLSLSLYmKGaZ2hjfd7y892cfHfs",
-  authDomain: "coinexch.firebaseapp.com",
-  databaseURL: "https://coinexch-default-rtdb.asia-southeast1.firebasedatabase.app",
-  projectId: "coinexch",
-  storageBucket: "coinexch.firebasestorage.app",
-  messagingSenderId: "214577857064",
-  appId: "1:214577857064:web:98ed4c24d9cc282a446b1d",
-  measurementId: "G-ML4ME9V623"
+const firebaseConfig={
+apiKey:"AIzaSyApnOIYQLSLSLYmKGaZ2hjfd7y892cfHfs",
+authDomain:"coinexch.firebaseapp.com",
+databaseURL:"https://coinexch-default-rtdb.asia-southeast1.firebasedatabase.app",
+projectId:"coinexch",
+storageBucket:"coinexch.firebasestorage.app",
+messagingSenderId:"214577857064",
+appId:"1:214577857064:web:98ed4c24d9cc282a446b1d",
+measurementId:"G-ML4ME9V623"
 };
 
-/* INITIALIZE FIREBASE */
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getDatabase(app);
 
-const app = initializeApp(firebaseConfig);
-
-const auth = getAuth(app);
-
-const database = getDatabase(app);
-
-
-/* COUNTRY AND PHONE INPUT */
-
-const mobileInput = document.getElementById("mobile");
-
-const iti = window.intlTelInput(mobileInput, {
-
-    initialCountry: "in",
-
-    separateDialCode: true,
-
-    nationalMode: true,
-
-    allowDropdown: true,
-
-    countrySearch: true,
-
-    loadUtils: () => import(
-        "https://cdn.jsdelivr.net/npm/intl-tel-input@25.3.1/build/js/utils.js"
-    )
-
+const mobile=document.getElementById("mobile");
+const iti=window.intlTelInput(mobile,{
+initialCountry:"in",
+separateDialCode:true,
+nationalMode:true,
+allowDropdown:true,
+countrySearch:true,
+loadUtils:()=>import("https://cdn.jsdelivr.net/npm/intl-tel-input@25.3.1/build/js/utils.js")
 });
 
-
-/* SHOW / HIDE PASSWORD */
-
-window.togglePassword = function(id, element) {
-
-    const input = document.getElementById(id);
-
-    if(input.type === "password") {
-
-        input.type = "text";
-
-        element.innerText = "HIDE";
-
-    } else {
-
-        input.type = "password";
-
-        element.innerText = "SHOW";
-
-    }
-
+window.togglePass=function(id,el){
+const input=document.getElementById(id);
+input.type=input.type==="password"?"text":"password";
+el.innerText=input.type==="password"?"SHOW":"HIDE";
 };
 
-
-/* SIGNUP HANDLER */
-
-const form = document.getElementById("signupForm");
-
-const message = document.getElementById("message");
-
-const createBtn = document.getElementById("createBtn");
-
-
-form.addEventListener("submit", async function(e) {
-
-    e.preventDefault();
-
-    message.style.color = "#ff7777";
-
-    const name = document.getElementById("name").value.trim();
-
-    const email = document.getElementById("email").value.trim();
-
-    const password = document.getElementById("password").value;
-
-    const confirmPassword =
-        document.getElementById("confirmPassword").value;
-
-
-    /* VALIDATION */
-
-    if(!name || !email || !mobileInput.value.trim()
-       || !password || !confirmPassword) {
-
-        message.innerText = "Please fill all fields.";
-
-        return;
-
-    }
-
-
-    if(password.length < 8) {
-
-        message.innerText =
-        "Password must contain at least 8 characters.";
-
-        return;
-
-    }
-
-
-    if(password !== confirmPassword) {
-
-        message.innerText = "Passwords do not match.";
-
-        return;
-
-    }
-
-
-    if(!iti.isValidNumber()) {
-
-        message.innerText =
-        "Please enter a valid mobile number.";
-
-        return;
-
-    }
-
-
-    const countryData = iti.getSelectedCountryData();
-
-    const countryName = countryData.name;
-
-    const countryCode = "+" + countryData.dialCode;
-
-    const fullMobileNumber = iti.getNumber();
-
-
-    createBtn.disabled = true;
-
-    createBtn.innerText = "CREATING ACCOUNT...";
-
-    message.style.color = "#e9bd55";
-
-    message.innerText = "Please wait...";
-
-
-    try {
-
-        /* CREATE FIREBASE ACCOUNT */
-
-        const userCredential =
-        await createUserWithEmailAndPassword(
-            auth,
-            email,
-            password
-        );
-
-        const user = userCredential.user;
-
-
-        /* SAVE DISPLAY NAME */
-
-        await updateProfile(user, {
-
-            displayName: name
-
-        });
-
-
-        /* SAVE USER PROFILE */
-
-        await set(ref(database, "users/" + user.uid), {
-
-            uid: user.uid,
-
-            name: name,
-
-            email: email,
-
-            country: countryName,
-
-            countryCode: countryCode,
-
-            mobile: fullMobileNumber,
-
-            status: "active",
-
-            createdAt: serverTimestamp(),
-
-            lastLoginAt: serverTimestamp()
-
-        });
-
-
-        message.style.color = "#55dd99";
-
-        message.innerText =
-        "Account created successfully! Redirecting...";
-
-
-        setTimeout(() => {
-
-            window.location.href = "user.html";
-
-        }, 1500);
-
-
-    } catch(error) {
-
-        console.error("Signup Error:", error);
-
-        const errors = {
-
-            "auth/email-already-in-use":
-            "This email is already registered.",
-
-            "auth/invalid-email":
-            "Please enter a valid email address.",
-
-            "auth/weak-password":
-            "Please choose a stronger password.",
-
-            "auth/network-request-failed":
-            "Network error. Please try again.",
-
-            "auth/operation-not-allowed":
-            "Enable Email/Password login in Firebase.",
-
-            "PERMISSION_DENIED":
-            "Database permission denied."
-
-        };
-
-        message.style.color = "#ff7777";
-
-        message.innerText =
-        errors[error.code] ||
-        error.message ||
-        "Something went wrong.";
-
-        createBtn.disabled = false;
-
-        createBtn.innerText = "CREATE ACCOUNT";
-
-    }
-
+const form=document.getElementById("signupForm");
+const btn=document.getElementById("createBtn");
+const msg=document.getElementById("message");
+
+function showMessage(t,c="#ff7777"){
+msg.innerText=t;
+msg.style.color=c;
+}
+
+function friendlyError(code){
+const errors={
+"auth/email-already-in-use":"Email already registered.",
+"auth/invalid-email":"Invalid email address.",
+"auth/weak-password":"Password must be stronger.",
+"auth/operation-not-allowed":"Enable Email/Password in Firebase.",
+"auth/network-request-failed":"Check internet connection.",
+"auth/invalid-api-key":"Firebase API key is invalid.",
+"auth/configuration-not-found":"Firebase configuration missing.",
+"auth/too-many-requests":"Too many attempts. Try later.",
+"PERMISSION_DENIED":"Database permission denied.",
+"auth/unauthorized-domain":"Add GitHub domain to Firebase Authorized Domains."
+};
+return errors[code]||code||"Registration failed.";
+}
+
+form.addEventListener("submit",async function(e){
+e.preventDefault();
+if(btn.disabled)return;
+
+const name=document.getElementById("name").value.trim();
+const email=document.getElementById("email").value.trim();
+const password=document.getElementById("password").value;
+const confirm=document.getElementById("confirmPassword").value;
+
+if(!name||!email||!mobile.value.trim()){
+showMessage("Please fill all fields.");return;
+}
+if(password.length<8){
+showMessage("Password must be at least 8 characters.");return;
+}
+if(password!==confirm){
+showMessage("Passwords do not match.");return;
+}
+if(!iti.isValidNumber()){
+showMessage("Enter a valid mobile number.");return;
+}
+
+const country=iti.getSelectedCountryData();
+btn.disabled=true;
+btn.innerText="CREATING ACCOUNT...";
+showMessage("Connecting to Firebase...","#edc45e");
+
+try{
+const credential=await createUserWithEmailAndPassword(auth,email,password);
+const user=credential.user;
+
+await updateProfile(user,{displayName:name});
+
+await set(ref(db,"users/"+user.uid),{
+uid:user.uid,
+name:name,
+email:email,
+country:country.name,
+countryCode:"+"+country.dialCode,
+mobile:iti.getNumber(),
+status:"active",
+accountType:"demo",
+createdAt:serverTimestamp()
 });
 
+showMessage("Account created successfully! Redirecting...","#55dd99");
+btn.innerText="ACCOUNT CREATED";
+
+setTimeout(()=>{window.location.href="user.html";},1500);
+
+}catch(error){
+console.error("SIGNUP ERROR:",error);
+showMessage(friendlyError(error.code));
+btn.disabled=false;
+btn.innerText="CREATE ACCOUNT";
+}
+});
 </script>
-
 </body>
 </html>
