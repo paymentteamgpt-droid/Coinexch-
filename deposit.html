@@ -1,0 +1,154 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coinexch - Demo Deposit</title>
+
+<style>
+*{box-sizing:border-box;font-family:Arial}
+body{
+ margin:0;
+ padding:18px;
+ background:#07111f;
+ color:white;
+}
+.container{max-width:600px;margin:auto}
+h2{color:#edc45e}
+.card{
+ background:#101d30;
+ border:1px solid #34455e;
+ border-radius:13px;
+ padding:18px;
+ margin:15px 0;
+}
+.method{
+ background:#172840;
+ border:1px solid #34455e;
+ border-radius:10px;
+ padding:16px;
+ margin:12px 0;
+}
+.method h3{color:#edc45e;margin-top:0}
+.status{color:#55dd99;font-size:13px}
+.info{color:#aab6c7;line-height:1.6}
+button{
+ background:#edc45e;
+ color:#07111f;
+ padding:12px 18px;
+ border:0;
+ border-radius:8px;
+ font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<h2>COINEXCH</h2>
+<p>Demo Deposit Methods</p>
+
+<div class="card">
+<h3>Available Demo Methods</h3>
+<p class="info">
+These methods are displayed for virtual demonstration only.
+No real-money deposit or payment is supported.
+</p>
+
+<div id="methodList">
+Loading methods...
+</div>
+</div>
+
+</div>
+
+<script type="module">
+
+import {initializeApp}
+from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+
+import {
+ getAuth,
+ onAuthStateChanged
+}
+from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+
+import {
+ getDatabase,
+ ref,
+ onValue
+}
+from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+
+const firebaseConfig = {
+ apiKey: "AIzaSyApnOIYQLSLSLYmKGaZ2hjfd7y892cfHfs",
+ authDomain: "coinexch.firebaseapp.com",
+ databaseURL: "https://coinexch-default-rtdb.asia-southeast1.firebasedatabase.app",
+ projectId: "coinexch",
+ storageBucket: "coinexch.firebasestorage.app",
+ messagingSenderId: "214577857064",
+ appId: "1:214577857064:web:98ed4c24d9cc282a446b1d",
+ measurementId: "G-ML4ME9V623"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getDatabase(app);
+
+const methodList = document.getElementById("methodList");
+
+function escapeHTML(value){
+ return String(value).replace(/[&<>"']/g,c=>({
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#39;"
+ })[c]);
+}
+
+onAuthStateChanged(auth,user=>{
+
+ if(!user){
+  methodList.textContent="Please login first.";
+  window.location.replace("login.html");
+  return;
+ }
+
+ const methodsRef=ref(db,"demoDepositMethods");
+
+ onValue(methodsRef,snapshot=>{
+
+  const methods=snapshot.val() || {};
+
+  const activeMethods=Object.entries(methods)
+   .filter(([id,item])=>item && item.status==="active");
+
+  if(activeMethods.length===0){
+   methodList.innerHTML=
+   "<p class='info'>No active demo methods available.</p>";
+   return;
+  }
+
+  methodList.innerHTML=activeMethods.map(([id,item])=>`
+
+   <div class="method">
+    <h3>${escapeHTML(item.name || "Demo Method")}</h3>
+    <p class="status">● Active</p>
+    <p class="info">Virtual demonstration method</p>
+   </div>
+
+  `).join("");
+
+ },error=>{
+  methodList.textContent=
+  "Unable to load methods: "+error.message;
+ });
+
+});
+
+</script>
+</body>
+</html>
