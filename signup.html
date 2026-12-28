@@ -4,113 +4,104 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Coinexch - Sign Up</title>
+<title>Coinexch | Create Account</title>
+
+<link rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/intl-tel-input@25.3.1/build/css/intlTelInput.css">
 
 <style>
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    font-family: Arial, sans-serif;
 }
 
 body {
-    font-family: Arial, sans-serif;
-    background: #080F1E;
+    background: #07111f;
     color: white;
     min-height: 100vh;
     display: flex;
-    justify-content: center;
     align-items: center;
+    justify-content: center;
     padding: 20px;
 }
 
 .container {
     width: 100%;
-    max-width: 430px;
+    max-width: 440px;
+    background: #101d30;
+    padding: 30px 24px;
+    border: 1px solid #b89442;
+    border-radius: 16px;
+    box-shadow: 0 10px 40px #0008;
 }
 
 .logo {
     text-align: center;
-    margin-bottom: 25px;
-}
-
-.logo h1 {
-    color: #E5BE65;
-    font-size: 34px;
-    letter-spacing: 2px;
-}
-
-.logo p {
-    color: #9AA8BD;
-    font-size: 12px;
-    margin-top: 7px;
-    letter-spacing: 2px;
-}
-
-.signup-box {
-    background: #111D32;
-    border: 1px solid #263752;
-    border-radius: 16px;
-    padding: 25px 22px;
-    box-shadow: 0 10px 35px rgba(0,0,0,.3);
-}
-
-h2 {
-    text-align: center;
-    font-size: 24px;
+    font-size: 30px;
+    font-weight: bold;
+    color: #e9bd55;
     margin-bottom: 8px;
 }
 
 .subtitle {
-    color: #9AA8BD;
     text-align: center;
+    color: #aab6c7;
     font-size: 13px;
     margin-bottom: 25px;
 }
 
+h2 {
+    text-align: center;
+    margin-bottom: 22px;
+    font-size: 21px;
+}
+
+.field {
+    margin-bottom: 16px;
+}
+
 label {
     display: block;
-    color: #E5BE65;
+    margin-bottom: 7px;
     font-size: 13px;
-    margin-bottom: 8px;
+    color: #d7dfeb;
 }
 
 input, select {
     width: 100%;
-    padding: 13px;
-    background: #081426;
-    border: 1px solid #34435A;
+    padding: 14px;
+    background: #071426;
+    border: 1px solid #30445e;
     border-radius: 8px;
-    color: white;
     outline: none;
+    color: white;
     font-size: 14px;
-    margin-bottom: 17px;
 }
 
 input:focus, select:focus {
-    border-color: #E5BE65;
+    border-color: #e9bd55;
 }
 
-select option {
-    background: #111D32;
+input::placeholder {
+    color: #77869b;
+}
+
+.iti {
+    width: 100%;
+}
+
+.iti__country-list {
+    background: #101d30;
     color: white;
+    border: 1px solid #b89442;
+    max-width: 300px;
 }
 
-.mobile-row {
-    display: flex;
-    gap: 8px;
-}
-
-.country-code {
-    width: 105px;
-    flex-shrink: 0;
-    font-weight: bold;
-    color: #E5BE65;
-}
-
-.mobile-row input {
-    flex: 1;
-    min-width: 0;
+.iti__country:hover,
+.iti__active {
+    background: #263951 !important;
 }
 
 .password-box {
@@ -118,56 +109,61 @@ select option {
 }
 
 .password-box input {
-    padding-right: 55px;
+    padding-right: 65px;
 }
 
 .toggle {
     position: absolute;
     right: 12px;
-    top: 13px;
-    color: #E5BE65;
-    font-size: 12px;
+    top: 14px;
+    color: #e9bd55;
     cursor: pointer;
+    font-size: 12px;
 }
 
-.submit-btn {
+button {
     width: 100%;
-    padding: 14px;
+    padding: 15px;
     border: none;
     border-radius: 8px;
-    background: linear-gradient(135deg,#F0D27D,#C59A3B);
+    background: linear-gradient(135deg,#f4d47b,#bd9134);
     color: #101827;
     font-size: 15px;
     font-weight: bold;
     cursor: pointer;
-    margin-top: 5px;
+    margin-top: 8px;
 }
 
-.login-link {
+button:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+#message {
+    font-size: 13px;
+    text-align: center;
+    margin-top: 15px;
+    line-height: 1.5;
+}
+
+.login {
     text-align: center;
     margin-top: 22px;
-    color: #AAB5C8;
-    font-size: 13px;
+    color: #aab6c7;
+    font-size: 14px;
 }
 
-.login-link a {
-    color: #E5BE65;
+.login a {
+    color: #e9bd55;
     text-decoration: none;
     font-weight: bold;
 }
 
 .footer {
     text-align: center;
-    color: #718096;
+    color: #64748b;
     font-size: 11px;
     margin-top: 22px;
-}
-
-.message {
-    color: #E5BE65;
-    font-size: 13px;
-    text-align: center;
-    margin-top: 15px;
 }
 </style>
 </head>
@@ -176,285 +172,104 @@ select option {
 
 <div class="container">
 
-    <div class="logo">
-        <h1>COINEXCH</h1>
-        <p>EXCHANGE PLATFORM</p>
+    <div class="logo">COINEXCH</div>
+
+    <div class="subtitle">
+        Secure Demo Account Registration
     </div>
 
-    <div class="signup-box">
+    <h2>Create Your Account</h2>
 
-        <h2>Create Account</h2>
-        <p class="subtitle">Register your account</p>
+    <form id="signupForm">
 
-        <form id="signupForm">
-
+        <div class="field">
             <label>Full Name</label>
-            <input
-                type="text"
-                id="fullName"
-                placeholder="Enter full name"
-                autocomplete="name"
-                required
-            >
-
-            <label>Email Address</label>
-            <input
-                type="email"
-                id="email"
-                placeholder="Enter email address"
-                autocomplete="email"
-                required
-            >
-
-            <label>Select Country</label>
-            <select id="country" required>
-                <option value="">Select your country</option>
-            </select>
-
-            <label>Mobile Number</label>
-
-            <div class="mobile-row">
-                <input
-                    type="text"
-                    id="countryCode"
-                    class="country-code"
-                    value="+91"
-                    readonly
-                    aria-label="Country calling code"
-                >
-
-                <input
-                    type="tel"
-                    id="mobile"
-                    placeholder="Enter mobile number"
-                    autocomplete="tel-national"
-                    inputmode="numeric"
-                    required
-                >
-            </div>
-
-            <label>Password</label>
-            <div class="password-box">
-                <input
-                    type="password"
-                    id="password"
-                    placeholder="Create password"
-                    minlength="8"
-                    autocomplete="new-password"
-                    required
-                >
-                <span class="toggle"
-                    onclick="togglePassword('password',this)">
-                    SHOW
-                </span>
-            </div>
-
-            <label>Confirm Password</label>
-            <div class="password-box">
-                <input
-                    type="password"
-                    id="confirmPassword"
-                    placeholder="Confirm password"
-                    minlength="8"
-                    autocomplete="new-password"
-                    required
-                >
-                <span class="toggle"
-                    onclick="togglePassword('confirmPassword',this)">
-                    SHOW
-                </span>
-            </div>
-
-            <button type="submit" class="submit-btn">
-                CREATE ACCOUNT
-            </button>
-
-            <p id="message" class="message"></p>
-
-        </form>
-
-        <div class="login-link">
-            Already have an account?
-            <a href="user.html">Login</a>
+            <input type="text" id="name"
+            placeholder="Enter your full name"
+            autocomplete="name" required>
         </div>
 
+        <div class="field">
+            <label>Email Address</label>
+            <input type="email" id="email"
+            placeholder="Enter your email address"
+            autocomplete="email" required>
+        </div>
+
+        <div class="field">
+            <label>Select Country</label>
+            <input type="tel" id="mobile"
+            placeholder="Enter mobile number"
+            autocomplete="tel" required>
+        </div>
+
+        <div class="field">
+            <label>Password</label>
+            <div class="password-box">
+                <input type="password" id="password"
+                placeholder="Create password"
+                autocomplete="new-password"
+                minlength="8" required>
+                <span class="toggle"
+                onclick="togglePassword('password',this)">
+                SHOW</span>
+            </div>
+        </div>
+
+        <div class="field">
+            <label>Confirm Password</label>
+            <div class="password-box">
+                <input type="password" id="confirmPassword"
+                placeholder="Confirm password"
+                autocomplete="new-password" required>
+                <span class="toggle"
+                onclick="togglePassword('confirmPassword',this)">
+                SHOW</span>
+            </div>
+        </div>
+
+        <button type="submit" id="createBtn">
+            CREATE ACCOUNT
+        </button>
+
+        <div id="message" role="status"></div>
+
+    </form>
+
+    <div class="login">
+        Already have an account?
+        <a href="user.html">Login</a>
     </div>
 
     <div class="footer">
-        © 2026 Coinexch. All Rights Reserved.
+        Coinexch Demo Platform
     </div>
 
 </div>
 
-<script>
+<script src="https://cdn.jsdelivr.net/npm/intl-tel-input@25.3.1/build/js/intlTelInput.min.js"></script>
 
-// Country list with calling codes
-const countries = [
-["Afghanistan","93"],["Albania","355"],
-["Algeria","213"],["Andorra","376"],
-["Angola","244"],["Antigua and Barbuda","1-268"],
-["Argentina","54"],["Armenia","374"],
-["Australia","61"],["Austria","43"],
-["Azerbaijan","994"],["Bahamas","1-242"],
-["Bahrain","973"],["Bangladesh","880"],
-["Barbados","1-246"],["Belarus","375"],
-["Belgium","32"],["Belize","501"],
-["Benin","229"],["Bhutan","975"],
-["Bolivia","591"],["Bosnia and Herzegovina","387"],
-["Botswana","267"],["Brazil","55"],
-["Brunei","673"],["Bulgaria","359"],
-["Burkina Faso","226"],["Burundi","257"],
-["Cambodia","855"],["Cameroon","237"],
-["Canada","1"],["Cape Verde","238"],
-["Central African Republic","236"],["Chad","235"],
-["Chile","56"],["China","86"],
-["Colombia","57"],["Comoros","269"],
-["Costa Rica","506"],["Croatia","385"],
-["Cuba","53"],["Cyprus","357"],
-["Czechia","420"],["Denmark","45"],
-["Djibouti","253"],["Dominica","1-767"],
-["Dominican Republic","1-809"],
-["DR Congo","243"],["Ecuador","593"],
-["Egypt","20"],["El Salvador","503"],
-["Equatorial Guinea","240"],["Eritrea","291"],
-["Estonia","372"],["Eswatini","268"],
-["Ethiopia","251"],["Fiji","679"],
-["Finland","358"],["France","33"],
-["Gabon","241"],["Gambia","220"],
-["Georgia","995"],["Germany","49"],
-["Ghana","233"],["Greece","30"],
-["Grenada","1-473"],["Guatemala","502"],
-["Guinea","224"],["Guinea-Bissau","245"],
-["Guyana","592"],["Haiti","509"],
-["Honduras","504"],["Hungary","36"],
-["Iceland","354"],["India","91"],
-["Indonesia","62"],["Iran","98"],
-["Iraq","964"],["Ireland","353"],
-["Israel","972"],["Italy","39"],
-["Jamaica","1-876"],["Japan","81"],
-["Jordan","962"],["Kazakhstan","7"],
-["Kenya","254"],["Kiribati","686"],
-["Kuwait","965"],["Kyrgyzstan","996"],
-["Laos","856"],["Latvia","371"],
-["Lebanon","961"],["Lesotho","266"],
-["Liberia","231"],["Libya","218"],
-["Liechtenstein","423"],["Lithuania","370"],
-["Luxembourg","352"],["Madagascar","261"],
-["Malawi","265"],["Malaysia","60"],
-["Maldives","960"],["Mali","223"],
-["Malta","356"],["Marshall Islands","692"],
-["Mauritania","222"],["Mauritius","230"],
-["Mexico","52"],["Micronesia","691"],
-["Moldova","373"],["Monaco","377"],
-["Mongolia","976"],["Montenegro","382"],
-["Morocco","212"],["Mozambique","258"],
-["Myanmar","95"],["Namibia","264"],
-["Nauru","674"],["Nepal","977"],
-["Netherlands","31"],["New Zealand","64"],
-["Nicaragua","505"],["Niger","227"],
-["Nigeria","234"],["North Korea","850"],
-["North Macedonia","389"],["Norway","47"],
-["Oman","968"],["Pakistan","92"],
-["Palau","680"],["Palestine","970"],
-["Panama","507"],["Papua New Guinea","675"],
-["Paraguay","595"],["Peru","51"],
-["Philippines","63"],["Poland","48"],
-["Portugal","351"],["Qatar","974"],
-["Republic of the Congo","242"],
-["Romania","40"],["Russia","7"],
-["Rwanda","250"],["Saint Kitts and Nevis","1-869"],
-["Saint Lucia","1-758"],
-["Saint Vincent and the Grenadines","1-784"],
-["Samoa","685"],["San Marino","378"],
-["Sao Tome and Principe","239"],
-["Saudi Arabia","966"],["Senegal","221"],
-["Serbia","381"],["Seychelles","248"],
-["Sierra Leone","232"],["Singapore","65"],
-["Slovakia","421"],["Slovenia","386"],
-["Solomon Islands","677"],["Somalia","252"],
-["South Africa","27"],["South Korea","82"],
-["South Sudan","211"],["Spain","34"],
-["Sri Lanka","94"],["Sudan","249"],
-["Suriname","597"],["Sweden","46"],
-["Switzerland","41"],["Syria","963"],
-["Taiwan","886"],["Tajikistan","992"],
-["Tanzania","255"],["Thailand","66"],
-["Timor-Leste","670"],["Togo","228"],
-["Tonga","676"],["Trinidad and Tobago","1-868"],
-["Tunisia","216"],["Turkey","90"],
-["Turkmenistan","993"],["Tuvalu","688"],
-["Uganda","256"],["Ukraine","380"],
-["United Arab Emirates","971"],
-["United Kingdom","44"],["United States","1"],
-["Uruguay","598"],["Uzbekistan","998"],
-["Vanuatu","678"],["Vatican City","379"],
-["Venezuela","58"],["Vietnam","84"],
-["Yemen","967"],["Zambia","260"],
-["Zimbabwe","263"]
-];
+<script type="module">
 
-const countrySelect = document.getElementById("country");
-const countryCode = document.getElementById("countryCode");
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
 
-// Add all countries to dropdown
-countries.sort((a,b)=>a[0].localeCompare(b[0]));
+import {
+    getAuth,
+    createUserWithEmailAndPassword,
+    updateProfile
+} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
 
-countries.forEach(country => {
-    const option = document.createElement("option");
-    option.value = country[0];
-    option.textContent = country[0] + " (+" + country[1] + ")";
-    option.dataset.code = country[1];
+import {
+    getDatabase,
+    ref,
+    set,
+    serverTimestamp
+} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
 
-    if(country[0] === "India"){
-        option.selected = true;
-    }
 
-    countrySelect.appendChild(option);
-});
+/* FIREBASE CONFIGURATION */
 
-// Automatic country code update
-function updateCountryCode(){
-    const selected =
-        countrySelect.options[countrySelect.selectedIndex];
-
-    if(selected && selected.dataset.code){
-        countryCode.value = "+" + selected.dataset.code;
-    }
-}
-
-countrySelect.addEventListener("change",updateCountryCode);
-updateCountryCode();
-
-// Show / hide password
-function togglePassword(id,element){
-    const field = document.getElementById(id);
-
-    if(field.type === "password"){
-        field.type = "text";
-        element.textContent = "HIDE";
-    } else {
-        field.type = "password";
-        element.textContent = "SHOW";
-    }
-}
-
-document.getElementById("signupForm")
-.addEventListener("submit",function(e){
-
-    e.preventDefault();
-
-    const password =
-        document.getElementById("password").value;
-
-    const confirmPassword =
-        document.getElementById("confirmPassword").value;
-
-    const message = document.getElementById("message");
-
-    if(password !== confirmPassword){
-        message.textContent = "Passwords do not match!";
-        return;
-    }
 const firebaseConfig = {
   apiKey: "AIzaSyApnOIYQLSLSLYmKGaZ2hjfd7y892cfHfs",
   authDomain: "coinexch.firebaseapp.com",
@@ -466,8 +281,248 @@ const firebaseConfig = {
   measurementId: "G-ML4ME9V623"
 };
 
+/* INITIALIZE FIREBASE */
+
+const app = initializeApp(firebaseConfig);
+
+const auth = getAuth(app);
+
+const database = getDatabase(app);
+
+
+/* COUNTRY AND PHONE INPUT */
+
+const mobileInput = document.getElementById("mobile");
+
+const iti = window.intlTelInput(mobileInput, {
+
+    initialCountry: "in",
+
+    separateDialCode: true,
+
+    nationalMode: true,
+
+    allowDropdown: true,
+
+    countrySearch: true,
+
+    loadUtils: () => import(
+        "https://cdn.jsdelivr.net/npm/intl-tel-input@25.3.1/build/js/utils.js"
+    )
+
+});
+
+
+/* SHOW / HIDE PASSWORD */
+
+window.togglePassword = function(id, element) {
+
+    const input = document.getElementById(id);
+
+    if(input.type === "password") {
+
+        input.type = "text";
+
+        element.innerText = "HIDE";
+
+    } else {
+
+        input.type = "password";
+
+        element.innerText = "SHOW";
+
+    }
+
+};
+
+
+/* SIGNUP HANDLER */
+
+const form = document.getElementById("signupForm");
+
+const message = document.getElementById("message");
+
+const createBtn = document.getElementById("createBtn");
+
+
+form.addEventListener("submit", async function(e) {
+
+    e.preventDefault();
+
+    message.style.color = "#ff7777";
+
+    const name = document.getElementById("name").value.trim();
+
+    const email = document.getElementById("email").value.trim();
+
+    const password = document.getElementById("password").value;
+
+    const confirmPassword =
+        document.getElementById("confirmPassword").value;
+
+
+    /* VALIDATION */
+
+    if(!name || !email || !mobileInput.value.trim()
+       || !password || !confirmPassword) {
+
+        message.innerText = "Please fill all fields.";
+
+        return;
+
+    }
+
+
+    if(password.length < 8) {
+
+        message.innerText =
+        "Password must contain at least 8 characters.";
+
+        return;
+
+    }
+
+
+    if(password !== confirmPassword) {
+
+        message.innerText = "Passwords do not match.";
+
+        return;
+
+    }
+
+
+    if(!iti.isValidNumber()) {
+
+        message.innerText =
+        "Please enter a valid mobile number.";
+
+        return;
+
+    }
+
+
+    const countryData = iti.getSelectedCountryData();
+
+    const countryName = countryData.name;
+
+    const countryCode = "+" + countryData.dialCode;
+
+    const fullMobileNumber = iti.getNumber();
+
+
+    createBtn.disabled = true;
+
+    createBtn.innerText = "CREATING ACCOUNT...";
+
+    message.style.color = "#e9bd55";
+
+    message.innerText = "Please wait...";
+
+
+    try {
+
+        /* CREATE FIREBASE ACCOUNT */
+
+        const userCredential =
+        await createUserWithEmailAndPassword(
+            auth,
+            email,
+            password
+        );
+
+        const user = userCredential.user;
+
+
+        /* SAVE DISPLAY NAME */
+
+        await updateProfile(user, {
+
+            displayName: name
+
+        });
+
+
+        /* SAVE USER PROFILE */
+
+        await set(ref(database, "users/" + user.uid), {
+
+            uid: user.uid,
+
+            name: name,
+
+            email: email,
+
+            country: countryName,
+
+            countryCode: countryCode,
+
+            mobile: fullMobileNumber,
+
+            status: "active",
+
+            createdAt: serverTimestamp(),
+
+            lastLoginAt: serverTimestamp()
+
+        });
+
+
+        message.style.color = "#55dd99";
+
+        message.innerText =
+        "Account created successfully! Redirecting...";
+
+
+        setTimeout(() => {
+
+            window.location.href = "user.html";
+
+        }, 1500);
+
+
+    } catch(error) {
+
+        console.error("Signup Error:", error);
+
+        const errors = {
+
+            "auth/email-already-in-use":
+            "This email is already registered.",
+
+            "auth/invalid-email":
+            "Please enter a valid email address.",
+
+            "auth/weak-password":
+            "Please choose a stronger password.",
+
+            "auth/network-request-failed":
+            "Network error. Please try again.",
+
+            "auth/operation-not-allowed":
+            "Enable Email/Password login in Firebase.",
+
+            "PERMISSION_DENIED":
+            "Database permission denied."
+
+        };
+
+        message.style.color = "#ff7777";
+
+        message.innerText =
+        errors[error.code] ||
+        error.message ||
+        "Something went wrong.";
+
+        createBtn.disabled = false;
+
+        createBtn.innerText = "CREATE ACCOUNT";
+
+    }
+
 });
 
 </script>
+
 </body>
 </html>
