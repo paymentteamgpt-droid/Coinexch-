@@ -234,33 +234,26 @@ form.addEventListener("submit", async function(e){
 
   showMessage("Connecting to Firebase...", "#edc45e");
 
-  try{
+  try {
+  await signInWithEmailAndPassword(
+    auth,
+    email,
+    password
+  );
 
-    await signInWithEmailAndPassword(
-      auth,
-      email,
-      password
-    );
+  showMessage(
+    "Login successful! Opening dashboard...",
+    "#55dd99"
+  );
 
-    /*
-      Successful authentication only.
-      This demo page does not grant admin privileges
-      or open an operational exchange dashboard.
-    */
-
-    showMessage(
-      "Demo authentication successful. No admin privileges have been granted.",
-      "#55dd99"
-    );
-
+  setTimeout(() => {
     window.location.href = "admin-dashboard.html";
+  }, 800);
 
-    loginBtn.textContent = "LOGIN";
-    loginBtn.disabled = false;
-
-  }catch(error){
-
-    console.error("LOGIN ERROR:", error);
+} catch(error) {
+  console.error(error);
+  showMessage("Login failed: " + error.message);
+  }
 
     const errors = {
       "auth/invalid-credential":
