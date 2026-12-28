@@ -4,226 +4,216 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Coinexch | Login</title>
-
+<title>Coinexch | Account</title>
 <style>
-*{
-  margin:0;
-  padding:0;
-  box-sizing:border-box;
-  font-family:Arial,sans-serif;
-}
-
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial}
 body{
-  background:#080e1b;
-  color:white;
-  min-height:100vh;
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  padding:20px;
+ background:#080e1b;color:white;min-height:100vh;
+ display:flex;align-items:center;justify-content:center;padding:20px
 }
-
 .container{
-  width:100%;
-  max-width:420px;
-  background:#111c30;
-  border:1px solid #26344b;
-  border-radius:18px;
-  padding:30px 24px;
-  box-shadow:0 15px 45px #0008;
+ width:100%;max-width:420px;background:#111c30;
+ border:1px solid #344158;border-radius:18px;padding:28px;
 }
-
-.logo{
-  text-align:center;
-  margin-bottom:28px;
-}
-
-.logo h1{
-  color:#e8bd59;
-  font-size:34px;
-  letter-spacing:2px;
-}
-
-.logo p{
-  color:#9aa9bd;
-  font-size:12px;
-  margin-top:8px;
-}
-
-.tabs{
-  display:flex;
-  background:#091323;
-  border-radius:10px;
-  padding:5px;
-  margin-bottom:25px;
-}
-
+.logo{text-align:center;margin-bottom:25px}
+.logo h1{color:#e8bd59;font-size:34px;letter-spacing:2px}
+.logo p{color:#91a1b7;font-size:12px;margin-top:8px}
+.tabs{display:flex;background:#091323;padding:5px;border-radius:9px;margin-bottom:22px}
 .tabs button{
-  width:50%;
-  padding:12px;
-  border:0;
-  border-radius:8px;
-  background:transparent;
-  color:#9aa9bd;
-  font-weight:bold;
-  cursor:pointer;
+ width:50%;padding:12px;border:0;background:none;color:#9aa9bd;
+ border-radius:7px;cursor:pointer
 }
-
-.tabs button.active{
-  background:#d9ad4b;
-  color:#101827;
-}
-
-h2{
-  font-size:23px;
-  margin-bottom:8px;
-}
-
-.subtitle{
-  color:#93a1b5;
-  font-size:13px;
-  margin-bottom:24px;
-}
-
-label{
-  display:block;
-  margin:15px 0 8px;
-  color:#c6d0df;
-  font-size:13px;
-}
-
+.tabs button.active{background:#e8bd59;color:#101827;font-weight:bold}
+h2{margin-bottom:8px}
+.subtitle{color:#9aa9bd;font-size:13px;margin-bottom:20px}
+label{display:block;margin:15px 0 8px;font-size:13px;color:#c5d0df}
 input{
-  width:100%;
-  padding:14px;
-  background:#091323;
-  border:1px solid #2b3b52;
-  border-radius:9px;
-  color:white;
-  outline:none;
+ width:100%;padding:14px;background:#091323;
+ border:1px solid #30415a;border-radius:8px;color:white;outline:none
 }
-
-input:focus{
-  border-color:#e4b84f;
+input:focus{border-color:#e8bd59}
+.mainbtn{
+ width:100%;padding:15px;margin-top:22px;
+ background:linear-gradient(90deg,#c99a36,#f0ce75);
+ border:0;border-radius:8px;color:#101827;font-weight:bold;cursor:pointer
 }
-
-.login-btn{
-  width:100%;
-  margin-top:25px;
-  padding:15px;
-  background:linear-gradient(90deg,#c99a36,#f0ce75);
-  color:#101827;
-  border:0;
-  border-radius:9px;
-  font-weight:bold;
-  font-size:15px;
-  cursor:pointer;
-}
-
-.footer{
-  text-align:center;
-  margin-top:25px;
-  font-size:12px;
-  color:#8999af;
-}
-
-.notice{
-  margin-top:18px;
-  padding:12px;
-  background:#1a2940;
-  border-radius:8px;
-  color:#c5d2e3;
-  font-size:11px;
-  text-align:center;
-  line-height:1.6;
-}
-
-.hidden{
-  display:none;
-}
+.hidden{display:none}
+#message{margin-top:15px;font-size:13px;line-height:1.5;color:#e8bd59}
+.footer{text-align:center;color:#8494aa;font-size:11px;margin-top:25px}
+.notice{background:#1b2940;padding:12px;border-radius:8px;margin-top:18px;font-size:11px;color:#c2cede;line-height:1.5}
 </style>
 </head>
-
 <body>
 
 <div class="container">
+ <div class="logo">
+  <h1>COINEXCH</h1>
+  <p>YOUR DIGITAL EXCHANGE </p>
+ </div>
 
-  <div class="logo">
-    <h1>COINEXCH</h1>
-    <p>YOUR DIGITAL EXCHANGE </p>
-  </div>
+ <div class="tabs">
+  <button id="loginTab" class="active" onclick="showForm('login')">LOGIN</button>
+  <button id="signupTab" onclick="showForm('signup')">SIGN UP</button>
+ </div>
 
-  <div class="tabs">
-    <button id="userTab" class="active"
-    onclick="showLogin('user')">USER</button>
+ <div id="loginForm">
+  <h2>User Login</h2>
+  <p class="subtitle">Welcome back to Coinexch</p>
 
-    <button id="adminTab"
-    onclick="showLogin('admin')">ADMIN</button>
-  </div>
+  <form onsubmit="loginUser(event)">
+   <label>Email Address</label>
+   <input id="loginEmail" type="email" required>
+   <label>Password</label>
+   <input id="loginPassword" type="password" required>
+   <button class="mainbtn" type="submit">LOGIN</button>
+  </form>
+ </div>
 
-  <div id="userLogin">
-    <h2>User Login</h2>
-    <p class="subtitle">Welcome back to Coinexch</p>
+ <div id="signupForm" class="hidden">
+  <h2>Create Account</h2>
+  <p class="subtitle">Register your Coinexch account</p>
 
-    <form onsubmit="Login(event,'User')">
-      <label>Email Address</label>
-      <input type="email" placeholder="Enter email" required>
+  <form onsubmit="registerUser(event)">
+   <label>Full Name</label>
+   <input id="name" type="text" maxlength="60" required>
 
-      <label>Password</label>
-      <input type="password" placeholder="Enter password" required>
+   <label>Email Address</label>
+   <input id="signupEmail" type="email" required>
 
-      <button class="login-btn">USER LOGIN</button>
-    </form>
-  </div>
+   <label>Password</label>
+   <input id="signupPassword" type="password" minlength="8" required>
 
-  <div id="adminLogin" class="hidden">
-    <h2>Admin Login</h2>
-    <p class="subtitle">Administrator access </p>
+   <button class="mainbtn" type="submit">CREATE ACCOUNT</button>
+  </form>
+ </div>
 
-    <form onsubmit="Login(event,'Admin')">
-      <label>Admin Email</label>
-      <input type="email" placeholder="Admin email" required>
+ <div id="account" class="hidden">
+  <h2>Welcome to Coinexch</h2>
+  <p class="subtitle" id="welcome"></p>
+  <button class="mainbtn" onclick="logoutUser()">LOGOUT</button>
+ </div>
 
-      <label>Password</label>
-      <input type="password" placeholder="Admin password" required>
+ <p id="message"></p>
 
-      <button class="login-btn">ADMIN LOGIN</button>
-    </form>
-  </div>
+ <div class="notice">
+  deposits, withdrawals or
+  cryptocurrency transactions are available.
+ </div>
 
-  <div class="notice">
-    PLATFORM ONLY<br>
-    deposits, withdrawals, or cryptocurrency
-    transactions are supported.
-  </div>
-
-  <div class="footer">
-    © 2026 Coinexch |  Interface
-  </div>
-
+ <div class="footer">© 2026 Coinexch</div>
 </div>
 
-<script>
-function showLogin(type){
+<script type="module">
+import {initializeApp}
+from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
 
-  document.getElementById("userLogin")
-    .classList.toggle("hidden",type!=="user");
+import {
+ getAuth,createUserWithEmailAndPassword,
+ signInWithEmailAndPassword,signOut,onAuthStateChanged
+}
+from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
 
-  document.getElementById("adminLogin")
-    .classList.toggle("hidden",type!=="admin");
+import {
+ getDatabase,ref,set,update
+}
+from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
 
-  document.getElementById("userTab")
-    .classList.toggle("active",type==="user");
+const firebaseConfig = {
+ apiKey: "AIzaSyApnOIYQLSLSLYmKGaZ2hjfd7y892cfHfs",
+ authDomain: "coinexch.firebaseapp.com",
+ databaseURL: "https://coinexch-default-rtdb.asia-southeast1.firebasedatabase.app",
+ projectId: "coinexch",
+ storageBucket: "coinexch.firebasestorage.app",
+ messagingSenderId: "214577857064",
+ appId: "1:214577857064:web:98ed4c24d9cc282a446b1d",
+ measurementId: "G-ML4ME9V623"
+};
 
-  document.getElementById("adminTab")
-    .classList.toggle("active",type==="admin");
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getDatabase(app);
+
+const $=id=>document.getElementById(id);
+
+function message(text){
+ $("message").textContent=text;
 }
 
-function demoLogin(event,type){
-  event.preventDefault();
-  alert(type+" login interface is ready. Authentication is not connected yet.");
-}
+window.showForm=function(type){
+ $("loginForm").classList.toggle("hidden",type!=="login");
+ $("signupForm").classList.toggle("hidden",type!=="signup");
+ $("loginTab").classList.toggle("active",type==="login");
+ $("signupTab").classList.toggle("active",type==="signup");
+ message("");
+};
+
+window.registerUser=async function(e){
+ e.preventDefault();
+ message("Creating your account...");
+
+ try{
+  const name=$("name").value.trim();
+  const email=$("signupEmail").value.trim();
+
+  const credential=await createUserWithEmailAndPassword(
+   auth,email,$("signupPassword").value
+  );
+
+  await set(ref(db,"users/"+credential.user.uid),{
+   uid:credential.user.uid,
+   name:name,
+   email:email,
+   status:"active",
+   createdAt:Date.now(),
+   lastLoginAt:Date.now()
+  });
+
+  message("Account created successfully!");
+ }catch(error){
+  message(error.message);
+ }
+};
+
+window.loginUser=async function(e){
+ e.preventDefault();
+ message("Checking account...");
+
+ try{
+  const credential=await signInWithEmailAndPassword(
+   auth,
+   $("loginEmail").value.trim(),
+   $("loginPassword").value
+  );
+
+  await update(ref(db,"users/"+credential.user.uid),{
+   lastLoginAt:Date.now()
+  });
+
+  message("Login successful!");
+ }catch(error){
+  message(error.message);
+ }
+};
+
+window.logoutUser=async function(){
+ await signOut(auth);
+ message("Logged out successfully.");
+};
+
+onAuthStateChanged(auth,user=>{
+ if(user){
+  $("loginForm").classList.add("hidden");
+  $("signupForm").classList.add("hidden");
+  $("account").classList.remove("hidden");
+  $("loginTab").classList.remove("active");
+  $("signupTab").classList.remove("active");
+  $("welcome").textContent="Signed in as "+user.email;
+ }else{
+  $("account").classList.add("hidden");
+  $("loginForm").classList.remove("hidden");
+  $("loginTab").classList.add("active");
+ }
+});
 </script>
-
 </body>
 </html>
