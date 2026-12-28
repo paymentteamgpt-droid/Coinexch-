@@ -4,247 +4,58 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Coinexch - User Dashboard</title>
+<title>COINEXCH - User Dashboard</title>
 
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  font-family: Arial, sans-serif;
-}
-
-body {
-  background: #091323;
-  color: #fff;
-  padding-bottom: 90px;
-}
-
-.header {
-  padding: 22px 18px 15px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.welcome small {
-  color: #a8b5c7;
-  font-size: 12px;
-}
-
-.welcome h2 {
-  color: #f4d58c;
-  margin-top: 5px;
-  font-size: 22px;
-}
-
-.welcome span {
-  color: #d6b45f;
-  font-size: 11px;
-}
-
-.profile-icon {
-  width: 45px;
-  height: 45px;
-  border-radius: 14px;
-  background: #d6b45f;
-  color: #091323;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 23px;
-}
-
-.brand {
-  padding: 10px 18px 18px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.brand h2 {
-  color: #e5bd65;
-  letter-spacing: 2px;
-}
-
-.notice {
-  margin: 0 16px 18px;
-  background: #172a43;
-  border: 1px solid #34465d;
-  border-radius: 14px;
-  padding: 16px;
-}
-
-.notice-title {
-  color: #e5bd65;
-  font-weight: bold;
-  margin-bottom: 9px;
-}
-
-.notice p {
-  color: #d5dfea;
-  font-size: 13px;
-  line-height: 1.5;
-}
-
-.balance-card {
-  margin: 0 16px;
-  padding: 23px 18px;
-  border-radius: 20px;
-  background: linear-gradient(145deg, #203955, #13243a);
-  border: 1px solid #526078;
-  box-shadow: 0 8px 25px #0004;
-}
-
-.balance-label {
-  text-align: center;
-  color: #d6b45f;
-  font-size: 12px;
-  letter-spacing: 1px;
-}
-
-.balance {
-  text-align: center;
-  color: #35d07f;
-  font-size: 34px;
-  font-weight: bold;
-  margin: 13px 0 8px;
-}
-
-.balance-sub {
-  text-align: center;
-  color: #a8b5c7;
-  font-size: 12px;
-}
-
-.actions {
-  display: flex;
-  gap: 12px;
-  margin-top: 22px;
-  border-top: 1px solid #526078;
-  padding-top: 18px;
-}
-
-.action {
-  flex: 1;
-  background: #263d58;
-  border-radius: 13px;
-  padding: 15px 5px;
-  text-align: center;
-  color: #fff;
-  border: 1px solid #435772;
-  cursor: pointer;
-}
-
-.action-icon {
-  display: block;
-  font-size: 26px;
-  color: #e5bd65;
-  margin-bottom: 8px;
-}
-
-.action strong {
-  font-size: 13px;
-}
-
-.section {
-  margin: 25px 16px 12px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.section h3 {
-  font-size: 17px;
-  color: #f4d58c;
-}
-
-.section a {
-  color: #e5bd65;
-  font-size: 12px;
-  text-decoration: none;
-}
-
-.activity {
-  margin: 0 16px;
-  padding: 16px;
-  background: #172a43;
-  border-radius: 13px;
-  border: 1px solid #293d56;
-}
-
-.activity-row {
-  display: flex;
-  justify-content: space-between;
-  gap: 10px;
-}
-
-.activity-row strong {
-  font-size: 14px;
-}
-
-.activity-row span {
-  color: #35d07f;
-  font-weight: bold;
-  font-size: 13px;
-}
-
-.activity small {
-  display: block;
-  margin-top: 9px;
-  color: #a8b5c7;
-  font-size: 11px;
-}
-
-.bottom-nav {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  background: #101e31;
-  border-top: 1px solid #35445a;
-  display: flex;
-  justify-content: space-around;
-  padding: 12px 3px 17px;
-  z-index: 100;
-}
-
-.nav-item {
-  text-decoration: none;
-  color: #a8b5c7;
-  text-align: center;
-  font-size: 10px;
-  flex: 1;
-}
-
-.nav-item .nav-icon {
-  display: block;
-  font-size: 21px;
-  margin-bottom: 5px;
-}
-
-.nav-item.active {
-  color: #e5bd65;
-}
-
-.demo-note {
-  margin: 20px 16px;
-  text-align: center;
-  color: #8291a6;
-  font-size: 10px;
-}
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+body{background:#091323;color:white;padding-bottom:85px;min-height:100vh}
+.header{padding:22px 18px 12px;display:flex;justify-content:space-between;align-items:center}
+.welcome small{color:#a8b5c7;font-size:12px}
+.welcome h2{color:#f4d58c;margin-top:6px;font-size:22px}
+.welcome span{color:#d6b45f;font-size:11px}
+.profile-icon{width:45px;height:45px;border-radius:14px;background:#d6b45f;color:#091323;display:flex;align-items:center;justify-content:center;font-size:23px}
+.brand{padding:10px 18px 18px;display:flex;justify-content:space-between;align-items:center}
+.brand h2{color:#e5bd65;letter-spacing:2px}
+.notice{margin:0 16px 18px;background:#172a43;border:1px solid #34465d;border-radius:14px;padding:16px}
+.notice-title{color:#e5bd65;font-weight:bold;margin-bottom:9px}
+.notice p{color:#d5dfea;font-size:13px;line-height:1.5}
+.balance-card{margin:0 16px;padding:23px 18px;border-radius:20px;background:linear-gradient(145deg,#203955,#13243a);border:1px solid #526078;box-shadow:0 8px 25px #0004}
+.balance-label{text-align:center;color:#d6b45f;font-size:12px;letter-spacing:1px}
+.balance{text-align:center;color:#35d07f;font-size:34px;font-weight:bold;margin:13px 0 8px}
+.balance-sub{text-align:center;color:#a8b5c7;font-size:12px}
+.actions{display:flex;gap:12px;margin-top:22px;border-top:1px solid #526078;padding-top:18px}
+.action{flex:1;background:#263d58;border-radius:13px;padding:15px 5px;text-align:center;color:#fff;border:1px solid #435772;cursor:pointer}
+.action-icon{display:block;font-size:26px;color:#e5bd65;margin-bottom:8px}
+.action strong{font-size:13px}
+.section{margin:25px 16px 12px;display:flex;justify-content:space-between;align-items:center}
+.section h3{font-size:17px;color:#f4d58c}
+.section a{color:#e5bd65;font-size:12px;text-decoration:none}
+.activity{margin:0 16px;padding:16px;background:#172a43;border-radius:13px;border:1px solid #293d56}
+.activity-row{display:flex;justify-content:space-between;gap:10px}
+.activity-row strong{font-size:14px}
+.activity-row span{color:#35d07f;font-weight:bold;font-size:13px}
+.activity small{display:block;margin-top:9px;color:#a8b5c7;font-size:11px}
+.bottom-nav{position:fixed;bottom:0;left:0;width:100%;background:#101e31;border-top:1px solid #35445a;display:flex;justify-content:space-around;padding:12px 3px 17px;z-index:100}
+.nav-item{text-decoration:none;color:#a8b5c7;text-align:center;font-size:10px;flex:1}
+.nav-icon{display:block;font-size:21px;margin-bottom:5px}
+.nav-item.active{color:#e5bd65}
+.demo-note{margin:20px 16px;text-align:center;color:#8291a6;font-size:10px}
+#loading{text-align:center;color:#e5bd65;padding:30px}
 </style>
 </head>
 
 <body>
 
+<div id="loading">Loading your dashboard...</div>
+
+<div id="dashboard" style="display:none">
+
 <header class="header">
   <div class="welcome">
     <small>WELCOME BACK</small>
-    <h2 id="userName">Demo User</h2>
+    <h2 id="userName">Loading...</h2>
     <span>COINEXCH USER</span>
   </div>
-
   <div class="profile-icon">👤</div>
 </header>
 
@@ -255,31 +66,23 @@ body {
 
 <section class="notice">
   <div class="notice-title">📢 Important Notice</div>
-  <p>
-    Welcome to Coinexch! Please check the latest announcements.
-  </p>
+  <p id="noticeText">Welcome to Coinexch Demo Platform!</p>
 </section>
 
 <section class="balance-card">
-
-  <div class="balance-label">WALLET BALANCE</div>
-
+  <div class="balance-label">DEMO WALLET BALANCE</div>
   <div class="balance">1,000 Points</div>
-
   <div class="balance-sub">Educational Demo Balance</div>
 
   <div class="actions">
-
     <div class="action" onclick="demoMessage()">
       <span class="action-icon">⬇</span>
       <strong>Deposit</strong>
     </div>
-
     <div class="action" onclick="demoMessage()">
       <span class="action-icon">⬆</span>
       <strong>Withdrawal</strong>
     </div>
-
   </div>
 </section>
 
@@ -301,38 +104,94 @@ body {
 </div>
 
 <nav class="bottom-nav">
-
   <a href="user.html" class="nav-item active">
-    <span class="nav-icon">⌂</span>
-    Home
+    <span class="nav-icon">⌂</span>Home
   </a>
-
   <a href="deposits.html" class="nav-item">
-    <span class="nav-icon">⇩</span>
-    Deposits
+    <span class="nav-icon">⇩</span>Deposits
   </a>
-
   <a href="history.html" class="nav-item">
-    <span class="nav-icon">◷</span>
-    History
+    <span class="nav-icon">◷</span>History
   </a>
-
   <a href="support.html" class="nav-item">
-    <span class="nav-icon">☏</span>
-    Support
+    <span class="nav-icon">☏</span>Support
   </a>
-
   <a href="profile.html" class="nav-item">
-    <span class="nav-icon">♙</span>
-    Profile
+    <span class="nav-icon">♙</span>Profile
   </a>
-
 </nav>
 
+</div>
+
 <script>
-function demoMessage() {
-  alert("This is an educational demo. No real transaction is available.");
+function demoMessage(){
+  alert("Educational demo only. No real transactions are available.");
 }
+</script>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+
+import {
+  getAuth,
+  onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+
+import {
+  getDatabase,
+  ref,
+  get
+} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+
+const firebaseConfig={
+  apiKey:"AIzaSyApnOIYQLSLSLYmKGaZ2hjfd7y892cfHfs",
+  authDomain:"coinexch.firebaseapp.com",
+  databaseURL:"https://coinexch-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId:"coinexch",
+  storageBucket:"coinexch.firebasestorage.app",
+  messagingSenderId:"214577857064",
+  appId:"1:214577857064:web:98ed4c24d9cc282a446b1d",
+  measurementId:"G-ML4ME9V623"
+};
+
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getDatabase(app);
+
+const loading=document.getElementById("loading");
+const dashboard=document.getElementById("dashboard");
+const userName=document.getElementById("userName");
+
+onAuthStateChanged(auth,async(user)=>{
+  if(!user){
+    window.location.replace("login.html");
+    return;
+  }
+
+  try{
+    const userRef=ref(db,"users/"+user.uid);
+    const snapshot=await get(userRef);
+
+    let name=user.displayName || "Coinexch User";
+
+    if(snapshot.exists()){
+      const data=snapshot.val();
+      if(data.name){
+        name=data.name;
+      }
+    }
+
+    userName.textContent=name;
+
+    loading.style.display="none";
+    dashboard.style.display="block";
+
+  }catch(error){
+    console.error("Dashboard profile error:",error);
+    loading.textContent=
+      "Unable to load profile. Please check Firebase Database permissions.";
+  }
+});
 </script>
 
 </body>
