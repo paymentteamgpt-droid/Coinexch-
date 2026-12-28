@@ -1,0 +1,196 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coinexch - User Login</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #080F1E;
+    color: white;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 400px;
+}
+
+.logo {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.logo h1 {
+    color: #E5BE65;
+    font-size: 34px;
+    letter-spacing: 2px;
+}
+
+.logo p {
+    color: #9AA8BD;
+    font-size: 12px;
+    margin-top: 8px;
+    letter-spacing: 2px;
+}
+
+.login-box {
+    background: #111D32;
+    border: 1px solid #263752;
+    border-radius: 16px;
+    padding: 28px 22px;
+    box-shadow: 0 10px 35px rgba(0,0,0,0.3);
+}
+
+.login-box h2 {
+    text-align: center;
+    font-size: 25px;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #9AA8BD;
+    font-size: 13px;
+    margin-bottom: 28px;
+}
+
+label {
+    display: block;
+    color: #E5BE65;
+    font-size: 13px;
+    margin-bottom: 9px;
+}
+
+input {
+    width: 100%;
+    padding: 14px;
+    background: #081426;
+    border: 1px solid #34435A;
+    border-radius: 8px;
+    color: white;
+    outline: none;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+input:focus {
+    border-color: #E5BE65;
+}
+
+.forgot {
+    text-align: right;
+    margin-top: -10px;
+    margin-bottom: 22px;
+}
+
+.forgot a {
+    color: #E5BE65;
+    font-size: 12px;
+    text-decoration: none;
+}
+
+.login-btn {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg,#F0D27D,#C59A3B);
+    color: #101827;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.signup {
+    text-align: center;
+    margin-top: 24px;
+    color: #AAB5C8;
+    font-size: 13px;
+}
+
+.signup a {
+    color: #E5BE65;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.footer {
+    text-align: center;
+    color: #718096;
+    font-size: 11px;
+    margin-top: 25px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="logo">
+        <h1>COINEXCH</h1>
+        <p>EXCHANGE PLATFORM</p>
+    </div>
+
+    <div class="login-box">
+
+        <h2>Welcome Back</h2>
+        <p class="subtitle">Login to your account</p>
+
+        <form id="loginForm">
+
+            <label>Email Address</label>
+            <input
+                type="email"
+                id="email"
+                placeholder="Enter your email"
+                required
+            >
+
+            <label>Password</label>
+            <input
+                type="password"
+                id="password"
+                placeholder="Enter your password"
+                required
+            >
+
+            <div class="forgot">
+                <a href="#" id="forgotPassword">Forgot Password?</a>
+            </div>
+
+            <button type="submit" class="login-btn">
+                LOGIN
+            </button>
+
+        </form>
+
+        <div class="signup">
+            Don't have an account?
+            <a href="signup.html">Sign Up</a>
+        </div>
+
+    </div>
+
+    <div class="footer">
+        © 2019 Coinexch.Biggest platform in Asian market.
+    </div>
+
+</div>
+
+</body>
+</html>
