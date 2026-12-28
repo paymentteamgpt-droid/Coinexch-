@@ -253,7 +253,7 @@ form.addEventListener("submit", async function(e){
       "#55dd99"
     );
 
-    await signOut(auth);
+    window.location.href = "admin-dashboard.html";
 
     loginBtn.textContent = "LOGIN";
     loginBtn.disabled = false;
