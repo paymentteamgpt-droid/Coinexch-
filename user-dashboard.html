@@ -1,0 +1,273 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coinexch - User Dashboard</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial,sans-serif;
+    background:#080F1E;
+    color:white;
+    min-height:100vh;
+}
+
+header{
+    height:70px;
+    background:#111D32;
+    border-bottom:1px solid #34435A;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:0 20px;
+}
+
+.logo{
+    color:#E5BE65;
+    font-size:24px;
+    font-weight:bold;
+    letter-spacing:1px;
+}
+
+.profile{
+    width:40px;
+    height:40px;
+    border-radius:50%;
+    background:#D5B45E;
+    color:#101827;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.container{
+    max-width:950px;
+    margin:auto;
+    padding:22px 16px;
+}
+
+.welcome{
+    margin-bottom:22px;
+}
+
+.welcome h2{
+    font-size:22px;
+    margin-bottom:7px;
+}
+
+.welcome p{
+    color:#9AA8BD;
+    font-size:13px;
+}
+
+.balance-card{
+    background:linear-gradient(135deg,#182C48,#263A54);
+    border:1px solid #B18C43;
+    border-radius:15px;
+    padding:25px;
+    margin-bottom:25px;
+}
+
+.balance-card p{
+    color:#C5CBD5;
+    font-size:13px;
+}
+
+.balance-card h1{
+    color:#F0D27D;
+    font-size:34px;
+    margin:12px 0;
+}
+
+.balance-card small{
+    color:#AAB5C8;
+}
+
+.section-title{
+    font-size:17px;
+    margin-bottom:15px;
+    color:#E5BE65;
+}
+
+.action-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:15px;
+    margin-bottom:28px;
+}
+
+.action{
+    background:#111D32;
+    border:1px solid #34435A;
+    border-radius:13px;
+    min-height:135px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    gap:12px;
+    text-decoration:none;
+    color:white;
+    transition:.2s;
+}
+
+.action:active{
+    transform:scale(.97);
+}
+
+.action .icon{
+    font-size:35px;
+}
+
+.action h3{
+    font-size:14px;
+    letter-spacing:1px;
+}
+
+.action.deposit .icon{
+    color:#42D6A0;
+}
+
+.action.withdraw .icon{
+    color:#E5BE65;
+}
+
+.action.history .icon,
+.action.support .icon{
+    color:#79B7F5;
+}
+
+.profile-card{
+    background:#111D32;
+    border:1px solid #34435A;
+    padding:18px;
+    border-radius:13px;
+    margin-bottom:25px;
+}
+
+.profile-card p{
+    color:#AAB5C8;
+    font-size:13px;
+    margin-top:10px;
+}
+
+.profile-card span{
+    color:#E5BE65;
+}
+
+.logout{
+    width:100%;
+    padding:14px;
+    background:#321E28;
+    color:#F08B8B;
+    border:1px solid #62323C;
+    border-radius:9px;
+    font-weight:bold;
+    cursor:pointer;
+    margin-top:10px;
+}
+
+footer{
+    text-align:center;
+    padding:22px;
+    color:#718096;
+    font-size:11px;
+}
+
+@media(max-width:400px){
+    .balance-card h1{
+        font-size:29px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">COINEXCH</div>
+    <div class="profile" onclick="showProfile()">U</div>
+</header>
+
+<div class="container">
+
+    <div class="welcome">
+        <h2>Welcome, User!</h2>
+        <p>Your Coinexch dashboard</p>
+    </div>
+
+    <div class="balance-card">
+        <p>AVAILABLE BALANCE</p>
+        <h1>₹ 0.00</h1>
+        <small>account balance</small>
+    </div>
+
+    <h3 class="section-title">Account Services</h3>
+
+    <div class="action-grid">
+
+        <a href="deposit.html"
+           class="action deposit">
+            <div class="icon">↓</div>
+            <h3>DEPOSIT</h3>
+        </a>
+
+        <a href="withdrawal.html"
+           class="action withdraw">
+            <div class="icon">↑</div>
+            <h3>WITHDRAWAL</h3>
+        </a>
+
+        <a href="history.html"
+           class="action history">
+            <div class="icon">▤</div>
+            <h3>HISTORY</h3>
+        </a>
+
+        <a href="support.html"
+           class="action support">
+            <div class="icon">◉</div>
+            <h3>SUPPORT</h3>
+        </a>
+
+    </div>
+
+    <h3 class="section-title">My Account</h3>
+
+    <div class="profile-card">
+        <h3>Profile Information</h3>
+        <p>Name: <span>User</span></p>
+        <p>Account Status: <span>Activate</span></p>
+        <p>Account Type: <span>real Account</span></p>
+    </div>
+
+    <button class="logout" onclick="logout()">
+        LOGOUT
+    </button>
+
+</div>
+
+<footer>
+    © 2019 Coinexch. All Rights Reserved.
+</footer>
+
+<script>
+}
+
+function logout(){
+    window.location.href="user.html";
+}
+</script>
+
+</body>
+</html>
