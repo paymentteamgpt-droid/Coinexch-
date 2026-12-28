@@ -1,0 +1,390 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coinexch - Withdrawal</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  font-family:Arial,sans-serif;
+  background:#080F1E;
+  color:white;
+  padding:18px;
+}
+
+.container{max-width:650px;margin:auto}
+
+.header{
+  background:linear-gradient(135deg,#172641,#10192B);
+  padding:22px;
+  border-radius:15px;
+  border:1px solid #34445F;
+  margin-bottom:18px;
+}
+
+.header h2{color:#F5C542;margin-bottom:7px}
+.header p{color:#A8B5C9;font-size:13px}
+
+.card{
+  background:#111D32;
+  padding:20px;
+  border:1px solid #293A54;
+  border-radius:14px;
+  margin-bottom:18px;
+}
+
+h3{color:#F5C542;margin-bottom:16px}
+
+label{
+  display:block;
+  color:#C5D0E0;
+  font-size:13px;
+  margin:13px 0 7px;
+}
+
+input,select{
+  width:100%;
+  padding:13px;
+  border:1px solid #34445F;
+  background:#091426;
+  color:white;
+  border-radius:8px;
+  outline:none;
+}
+
+.balance{
+  background:#091426;
+  border:1px solid #F5C542;
+  padding:20px;
+  border-radius:12px;
+  margin-bottom:18px;
+}
+
+.balance small{color:#9EADC3}
+.balance h1{color:#F5C542;margin-top:8px}
+
+.method{
+  background:#091426;
+  padding:15px;
+  border:1px solid #34445F;
+  border-radius:10px;
+  margin-bottom:10px;
+  cursor:pointer;
+}
+
+.method.selected{border:1px solid #F5C542}
+
+button{
+  border:0;
+  border-radius:8px;
+  padding:13px;
+  cursor:pointer;
+  font-weight:bold;
+}
+
+.primary{
+  width:100%;
+  background:#F5C542;
+  color:#111;
+  margin-top:18px;
+}
+
+.secondary{
+  background:#263650;
+  color:white;
+  width:100%;
+  margin-top:10px;
+}
+
+.hidden{display:none}
+
+.notice{
+  background:#342B17;
+  color:#F5C542;
+  padding:12px;
+  border-radius:8px;
+  font-size:12px;
+  line-height:1.6;
+  margin-top:15px;
+}
+
+.message{
+  color:#F5C542;
+  margin-top:12px;
+  font-size:13px;
+  overflow-wrap:anywhere;
+}
+
+.history{
+  background:#091426;
+  border:1px solid #34445F;
+  padding:14px;
+  border-radius:9px;
+  margin-top:10px;
+}
+
+.status{
+  color:#F5C542;
+  font-size:12px;
+  margin-top:8px;
+}
+
+.back{
+  background:#263650;
+  color:white;
+  margin-bottom:15px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<button class="back" onclick="history.back()">← Back</button>
+
+<div class="header">
+<h2>Coinexch</h2>
+<p>Withdrawal Request Center</p>
+</div>
+
+<div class="balance">
+<small>Demo Available Balance</small>
+<h1 id="balance">₹0.00</h1>
+<p style="font-size:11px;color:#9EADC3;margin-top:7px">
+Demo balance only
+</p>
+</div>
+
+<div class="card">
+
+<h3>Select Withdrawal Method</h3>
+
+<div class="method selected" id="upiChoice"
+onclick="selectMethod('upi')">
+<strong>UPI Transfer</strong>
+<p style="color:#9EADC3;font-size:12px;margin-top:6px">
+Demo UPI Details
+</p>
+</div>
+
+<div class="method" id="bankChoice"
+onclick="selectMethod('bank')">
+<strong>Bank Transfer</strong>
+<p style="color:#9EADC3;font-size:12px;margin-top:6px">
+Demo Bank Details
+</p>
+</div>
+
+</div>
+
+<div class="card">
+
+<h3>Withdrawal Details</h3>
+
+<form id="withdrawalForm">
+
+<div id="upiForm">
+
+<label>UPI ID (Demo)</label>
+<input id="upiId"
+placeholder="example@upi"
+maxlength="100">
+
+<button type="button" class="secondary"
+onclick="saveDemoDetails('upi')">
+Save Demo UPI Details
+</button>
+
+</div>
+
+<div id="bankForm" class="hidden">
+
+<label>Account Holder Name</label>
+<input id="holderName" maxlength="100"
+placeholder="Account holder name">
+
+<label>Account Number (Demo)</label>
+<input id="accountNumber"
+placeholder="Demo account number"
+maxlength="30">
+
+<label>IFSC Code (Demo)</label>
+<input id="ifsc"
+placeholder="Example: ABCD0001234"
+maxlength="11">
+
+<label>Bank Name</label>
+<input id="bankName"
+placeholder="Bank name"
+maxlength="100">
+
+<button type="button" class="secondary"
+onclick="saveDemoDetails('bank')">
+Save Demo Bank Details
+</button>
+
+</div>
+
+<label>Withdrawal Amount (Demo)</label>
+<input type="number" id="amount"
+placeholder="Enter demo amount"
+min="1" step="1" required>
+
+<button type="submit" class="primary">
+Submit Demo Request
+</button>
+
+</form>
+
+<div id="message" class="message"></div>
+
+<div class="notice">
+Demo mode: This form does not save real payment credentials,
+does not transfer money and does not create a real withdrawal.
+</div>
+
+</div>
+
+<div class="card">
+<h3>Demo Request History</h3>
+<div id="historyList">
+<p style="color:#9EADC3;font-size:13px">
+No demo requests yet.
+</p>
+</div>
+</div>
+
+</div>
+
+<script>
+let selectedMethod="upi";
+let demoDetails={upi:"",bank:null};
+let demoHistory=[];
+
+function selectMethod(method){
+
+ selectedMethod=method;
+
+ document.getElementById("upiForm")
+ .classList.toggle("hidden",method!=="upi");
+
+ document.getElementById("bankForm")
+ .classList.toggle("hidden",method!=="bank");
+
+ document.getElementById("upiChoice")
+ .classList.toggle("selected",method==="upi");
+
+ document.getElementById("bankChoice")
+ .classList.toggle("selected",method==="bank");
+}
+
+function saveDemoDetails(method){
+
+ if(method==="upi"){
+
+  const value=document.getElementById("upiId").value.trim();
+
+  if(!value){
+   alert("Enter demo UPI ID");
+   return;
+  }
+
+  demoDetails.upi=value;
+
+ }else{
+
+  const holder=document.getElementById("holderName").value.trim();
+  const account=document.getElementById("accountNumber").value.trim();
+  const ifsc=document.getElementById("ifsc").value.trim();
+  const bank=document.getElementById("bankName").value.trim();
+
+  if(!holder||!account||!ifsc||!bank){
+   alert("Fill all demo bank fields");
+   return;
+  }
+
+  demoDetails.bank={holder,account,ifsc,bank};
+ }
+
+ document.getElementById("message").textContent=
+ "Demo details temporarily saved in this page.";
+}
+
+document.getElementById("withdrawalForm")
+.addEventListener("submit",function(e){
+
+ e.preventDefault();
+
+ const amount=Number(document.getElementById("amount").value);
+
+ if(!Number.isFinite(amount)||amount<=0){
+  alert("Enter a valid demo amount");
+  return;
+ }
+
+ if(selectedMethod==="upi"&&!demoDetails.upi){
+  alert("Please save demo UPI details first");
+  return;
+ }
+
+ if(selectedMethod==="bank"&&!demoDetails.bank){
+  alert("Please save demo bank details first");
+  return;
+ }
+
+ demoHistory.unshift({
+  amount,
+  method:selectedMethod,
+  status:"Demo Submitted",
+  date:new Date().toLocaleString()
+ });
+
+ renderHistory();
+
+ document.getElementById("message").textContent=
+ "Demo request created successfully.";
+
+ document.getElementById("amount").value="";
+});
+
+function renderHistory(){
+
+ const list=document.getElementById("historyList");
+
+ if(!demoHistory.length){
+  list.innerHTML="<p>No demo requests yet.</p>";
+  return;
+ }
+
+ list.innerHTML="";
+
+ demoHistory.forEach(item=>{
+
+  const box=document.createElement("div");
+  box.className="history";
+
+  const title=document.createElement("strong");
+  title.textContent=item.method.toUpperCase()+" - ₹"+item.amount;
+
+  const status=document.createElement("div");
+  status.className="status";
+  status.textContent=item.status;
+
+  const date=document.createElement("p");
+  date.style.cssText="color:#9EADC3;font-size:11px;margin-top:7px";
+  date.textContent=item.date;
+
+  box.append(title,status,date);
+  list.appendChild(box);
+
+ });
+}
+</script>
+
+</body>
+</html>
