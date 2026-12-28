@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Coinexch - Admin Demo Login</title>
+<title>Coinexch - Admin Login</title>
 
 <style>
 *{
@@ -54,9 +54,7 @@ h2{
   margin-bottom:25px;
   font-size:23px;
 }
-.field{
-  margin-bottom:18px;
-}
+.field{margin-bottom:18px}
 label{
   display:block;
   margin-bottom:8px;
@@ -73,15 +71,9 @@ input{
   outline:none;
   font-size:14px;
 }
-input:focus{
-  border-color:#edc45e;
-}
-.password{
-  position:relative;
-}
-.password input{
-  padding-right:65px;
-}
+input:focus{border-color:#edc45e}
+.password{position:relative}
+.password input{padding-right:65px}
 .toggle{
   position:absolute;
   right:13px;
@@ -102,10 +94,7 @@ button{
   font-weight:bold;
   cursor:pointer;
 }
-button:disabled{
-  opacity:.6;
-  cursor:not-allowed;
-}
+button:disabled{opacity:.6}
 #message{
   text-align:center;
   margin-top:16px;
@@ -122,14 +111,12 @@ button:disabled{
 </head>
 
 <body>
-
 <div class="container">
 
   <div class="logo">COINEXCH</div>
   <div class="subtitle">ADMIN DEMO PORTAL</div>
 
   <div class="icon">🛡️</div>
-
   <h2>Admin Login</h2>
 
   <form id="adminLoginForm">
@@ -147,7 +134,6 @@ button:disabled{
 
     <div class="field">
       <label>Password</label>
-
       <div class="password">
         <input
           type="password"
@@ -160,19 +146,15 @@ button:disabled{
       </div>
     </div>
 
-    <button type="submit" id="loginBtn">
-      LOGIN
-    </button>
-
+    <button type="submit" id="loginBtn">LOGIN</button>
     <div id="message" role="status"></div>
 
   </form>
 
   <div class="footer">
     COINEXCH EDUCATIONAL DEMO<br>
-    Authorized demo access only
+    Demo access only
   </div>
-
 </div>
 
 <script type="module">
@@ -183,8 +165,7 @@ import {
 
 import {
   getAuth,
-  signInWithEmailAndPassword,
-  signOut
+  signInWithEmailAndPassword
 } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
 
 const firebaseConfig = {
@@ -209,12 +190,9 @@ const message = document.getElementById("message");
 
 document.getElementById("togglePassword")
 .addEventListener("click", function(){
-
   const visible = passwordInput.type === "password";
-
   passwordInput.type = visible ? "text" : "password";
   this.textContent = visible ? "HIDE" : "SHOW";
-
 });
 
 form.addEventListener("submit", async function(e){
@@ -224,56 +202,42 @@ form.addEventListener("submit", async function(e){
   const email = emailInput.value.trim();
   const password = passwordInput.value;
 
-  if(!email || !password){
-    showMessage("Please enter email and password.");
-    return;
-  }
-
   loginBtn.disabled = true;
   loginBtn.textContent = "PLEASE WAIT...";
-
   showMessage("Connecting to Firebase...", "#edc45e");
 
   try {
-  await signInWithEmailAndPassword(
-    auth,
-    email,
-    password
-  );
 
-  showMessage(
-    "Login successful! Opening dashboard...",
-    "#55dd99"
-  );
+    await signInWithEmailAndPassword(
+      auth,
+      email,
+      password
+    );
 
-  setTimeout(() => {
-    window.location.href = "admin-dashboard.html";
-  }, 800);
+    showMessage(
+      "Authentication successful. Opening demo dashboard...",
+      "#55dd99"
+    );
 
-} catch(error) {
-  console.error(error);
-  showMessage("Login failed: " + error.message);
-  }
+    window.location.replace("admin-dashboard.html");
+
+  } catch(error) {
+
+    console.error("LOGIN ERROR:", error);
 
     const errors = {
       "auth/invalid-credential":
         "Invalid email or password.",
-
       "auth/user-not-found":
         "Account not found.",
-
       "auth/wrong-password":
         "Incorrect password.",
-
       "auth/invalid-email":
         "Invalid email address.",
-
       "auth/too-many-requests":
         "Too many attempts. Try later.",
-
       "auth/network-request-failed":
         "Check your internet connection.",
-
       "auth/operation-not-allowed":
         "Enable Email/Password in Firebase."
     };
@@ -282,19 +246,16 @@ form.addEventListener("submit", async function(e){
       errors[error.code] || "Login failed. Please try again."
     );
 
-    loginBtn.textContent = "LOGIN";
     loginBtn.disabled = false;
-
+    loginBtn.textContent = "LOGIN";
   }
-
 });
 
-function showMessage(text, color="#ff7777"){
+function showMessage(text,color="#ff7777"){
   message.textContent = text;
   message.style.color = color;
 }
 
 </script>
-
 </body>
 </html>
