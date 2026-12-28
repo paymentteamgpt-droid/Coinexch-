@@ -1,0 +1,229 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coinexch | Login</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial,sans-serif;
+}
+
+body{
+  background:#080e1b;
+  color:white;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+}
+
+.container{
+  width:100%;
+  max-width:420px;
+  background:#111c30;
+  border:1px solid #26344b;
+  border-radius:18px;
+  padding:30px 24px;
+  box-shadow:0 15px 45px #0008;
+}
+
+.logo{
+  text-align:center;
+  margin-bottom:28px;
+}
+
+.logo h1{
+  color:#e8bd59;
+  font-size:34px;
+  letter-spacing:2px;
+}
+
+.logo p{
+  color:#9aa9bd;
+  font-size:12px;
+  margin-top:8px;
+}
+
+.tabs{
+  display:flex;
+  background:#091323;
+  border-radius:10px;
+  padding:5px;
+  margin-bottom:25px;
+}
+
+.tabs button{
+  width:50%;
+  padding:12px;
+  border:0;
+  border-radius:8px;
+  background:transparent;
+  color:#9aa9bd;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+.tabs button.active{
+  background:#d9ad4b;
+  color:#101827;
+}
+
+h2{
+  font-size:23px;
+  margin-bottom:8px;
+}
+
+.subtitle{
+  color:#93a1b5;
+  font-size:13px;
+  margin-bottom:24px;
+}
+
+label{
+  display:block;
+  margin:15px 0 8px;
+  color:#c6d0df;
+  font-size:13px;
+}
+
+input{
+  width:100%;
+  padding:14px;
+  background:#091323;
+  border:1px solid #2b3b52;
+  border-radius:9px;
+  color:white;
+  outline:none;
+}
+
+input:focus{
+  border-color:#e4b84f;
+}
+
+.login-btn{
+  width:100%;
+  margin-top:25px;
+  padding:15px;
+  background:linear-gradient(90deg,#c99a36,#f0ce75);
+  color:#101827;
+  border:0;
+  border-radius:9px;
+  font-weight:bold;
+  font-size:15px;
+  cursor:pointer;
+}
+
+.footer{
+  text-align:center;
+  margin-top:25px;
+  font-size:12px;
+  color:#8999af;
+}
+
+.notice{
+  margin-top:18px;
+  padding:12px;
+  background:#1a2940;
+  border-radius:8px;
+  color:#c5d2e3;
+  font-size:11px;
+  text-align:center;
+  line-height:1.6;
+}
+
+.hidden{
+  display:none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="logo">
+    <h1>COINEXCH</h1>
+    <p>YOUR DIGITAL EXCHANGE </p>
+  </div>
+
+  <div class="tabs">
+    <button id="userTab" class="active"
+    onclick="showLogin('user')">USER</button>
+
+    <button id="adminTab"
+    onclick="showLogin('admin')">ADMIN</button>
+  </div>
+
+  <div id="userLogin">
+    <h2>User Login</h2>
+    <p class="subtitle">Welcome back to Coinexch</p>
+
+    <form onsubmit="Login(event,'User')">
+      <label>Email Address</label>
+      <input type="email" placeholder="Enter email" required>
+
+      <label>Password</label>
+      <input type="password" placeholder="Enter password" required>
+
+      <button class="login-btn">USER LOGIN</button>
+    </form>
+  </div>
+
+  <div id="adminLogin" class="hidden">
+    <h2>Admin Login</h2>
+    <p class="subtitle">Administrator access </p>
+
+    <form onsubmit="Login(event,'Admin')">
+      <label>Admin Email</label>
+      <input type="email" placeholder="Admin email" required>
+
+      <label>Password</label>
+      <input type="password" placeholder="Admin password" required>
+
+      <button class="login-btn">ADMIN LOGIN</button>
+    </form>
+  </div>
+
+  <div class="notice">
+    PLATFORM ONLY<br>
+    deposits, withdrawals, or cryptocurrency
+    transactions are supported.
+  </div>
+
+  <div class="footer">
+    © 2026 Coinexch |  Interface
+  </div>
+
+</div>
+
+<script>
+function showLogin(type){
+
+  document.getElementById("userLogin")
+    .classList.toggle("hidden",type!=="user");
+
+  document.getElementById("adminLogin")
+    .classList.toggle("hidden",type!=="admin");
+
+  document.getElementById("userTab")
+    .classList.toggle("active",type==="user");
+
+  document.getElementById("adminTab")
+    .classList.toggle("active",type==="admin");
+}
+
+function demoLogin(event,type){
+  event.preventDefault();
+  alert(type+" login interface is ready. Authentication is not connected yet.");
+}
+</script>
+
+</body>
+</html>
