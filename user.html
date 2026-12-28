@@ -4,255 +4,336 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Coinexch - User Login</title>
+<title>Coinexch - User Dashboard</title>
 
 <style>
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
 }
 
 body {
-    font-family: Arial, sans-serif;
-    background: #080F1E;
-    color: white;
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
+  background: #091323;
+  color: #fff;
+  padding-bottom: 90px;
 }
 
-.container {
-    width: 100%;
-    max-width: 400px;
+.header {
+  padding: 22px 18px 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
-.logo {
-    text-align: center;
-    margin-bottom: 30px;
+.welcome small {
+  color: #a8b5c7;
+  font-size: 12px;
 }
 
-.logo h1 {
-    color: #E5BE65;
-    font-size: 34px;
-    letter-spacing: 2px;
+.welcome h2 {
+  color: #f4d58c;
+  margin-top: 5px;
+  font-size: 22px;
 }
 
-.logo p {
-    color: #9AA8BD;
-    font-size: 12px;
-    margin-top: 8px;
-    letter-spacing: 2px;
+.welcome span {
+  color: #d6b45f;
+  font-size: 11px;
 }
 
-.login-box {
-    background: #111D32;
-    border: 1px solid #263752;
-    border-radius: 16px;
-    padding: 28px 22px;
-    box-shadow: 0 10px 35px rgba(0,0,0,0.3);
+.profile-icon {
+  width: 45px;
+  height: 45px;
+  border-radius: 14px;
+  background: #d6b45f;
+  color: #091323;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 23px;
 }
 
-.login-box h2 {
-    text-align: center;
-    font-size: 25px;
-    margin-bottom: 8px;
+.brand {
+  padding: 10px 18px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
-.subtitle {
-    text-align: center;
-    color: #9AA8BD;
-    font-size: 13px;
-    margin-bottom: 28px;
+.brand h2 {
+  color: #e5bd65;
+  letter-spacing: 2px;
 }
 
-label {
-    display: block;
-    color: #E5BE65;
-    font-size: 13px;
-    margin-bottom: 9px;
+.notice {
+  margin: 0 16px 18px;
+  background: #172a43;
+  border: 1px solid #34465d;
+  border-radius: 14px;
+  padding: 16px;
 }
 
-input {
-    width: 100%;
-    padding: 14px;
-    background: #081426;
-    border: 1px solid #34435A;
-    border-radius: 8px;
-    color: white;
-    outline: none;
-    margin-bottom: 20px;
-    font-size: 14px;
+.notice-title {
+  color: #e5bd65;
+  font-weight: bold;
+  margin-bottom: 9px;
 }
 
-input:focus {
-    border-color: #E5BE65;
+.notice p {
+  color: #d5dfea;
+  font-size: 13px;
+  line-height: 1.5;
 }
 
-.forgot {
-    text-align: right;
-    margin-top: -10px;
-    margin-bottom: 22px;
+.balance-card {
+  margin: 0 16px;
+  padding: 23px 18px;
+  border-radius: 20px;
+  background: linear-gradient(145deg, #203955, #13243a);
+  border: 1px solid #526078;
+  box-shadow: 0 8px 25px #0004;
 }
 
-.forgot a {
-    color: #E5BE65;
-    font-size: 12px;
-    text-decoration: none;
+.balance-label {
+  text-align: center;
+  color: #d6b45f;
+  font-size: 12px;
+  letter-spacing: 1px;
 }
 
-.login-btn {
-    width: 100%;
-    padding: 14px;
-    background: linear-gradient(135deg,#F0D27D,#C59A3B);
-    color: #101827;
-    font-weight: bold;
-    border: none;
-    border-radius: 8px;
-    font-size: 15px;
-    cursor: pointer;
+.balance {
+  text-align: center;
+  color: #35d07f;
+  font-size: 34px;
+  font-weight: bold;
+  margin: 13px 0 8px;
 }
 
-.signup {
-    text-align: center;
-    margin-top: 24px;
-    color: #AAB5C8;
-    font-size: 13px;
+.balance-sub {
+  text-align: center;
+  color: #a8b5c7;
+  font-size: 12px;
 }
 
-.signup a {
-    color: #E5BE65;
-    text-decoration: none;
-    font-weight: bold;
+.actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 22px;
+  border-top: 1px solid #526078;
+  padding-top: 18px;
 }
 
-.footer {
-    text-align: center;
-    color: #718096;
-    font-size: 11px;
-    margin-top: 25px;
+.action {
+  flex: 1;
+  background: #263d58;
+  border-radius: 13px;
+  padding: 15px 5px;
+  text-align: center;
+  color: #fff;
+  border: 1px solid #435772;
+  cursor: pointer;
+}
+
+.action-icon {
+  display: block;
+  font-size: 26px;
+  color: #e5bd65;
+  margin-bottom: 8px;
+}
+
+.action strong {
+  font-size: 13px;
+}
+
+.section {
+  margin: 25px 16px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.section h3 {
+  font-size: 17px;
+  color: #f4d58c;
+}
+
+.section a {
+  color: #e5bd65;
+  font-size: 12px;
+  text-decoration: none;
+}
+
+.activity {
+  margin: 0 16px;
+  padding: 16px;
+  background: #172a43;
+  border-radius: 13px;
+  border: 1px solid #293d56;
+}
+
+.activity-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.activity-row strong {
+  font-size: 14px;
+}
+
+.activity-row span {
+  color: #35d07f;
+  font-weight: bold;
+  font-size: 13px;
+}
+
+.activity small {
+  display: block;
+  margin-top: 9px;
+  color: #a8b5c7;
+  font-size: 11px;
+}
+
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: #101e31;
+  border-top: 1px solid #35445a;
+  display: flex;
+  justify-content: space-around;
+  padding: 12px 3px 17px;
+  z-index: 100;
+}
+
+.nav-item {
+  text-decoration: none;
+  color: #a8b5c7;
+  text-align: center;
+  font-size: 10px;
+  flex: 1;
+}
+
+.nav-item .nav-icon {
+  display: block;
+  font-size: 21px;
+  margin-bottom: 5px;
+}
+
+.nav-item.active {
+  color: #e5bd65;
+}
+
+.demo-note {
+  margin: 20px 16px;
+  text-align: center;
+  color: #8291a6;
+  font-size: 10px;
 }
 </style>
 </head>
 
 <body>
 
-<div class="container">
+<header class="header">
+  <div class="welcome">
+    <small>WELCOME BACK</small>
+    <h2 id="userName">Demo User</h2>
+    <span>COINEXCH USER</span>
+  </div>
 
-    <div class="logo">
-        <h1>COINEXCH</h1>
-        <p>EXCHANGE PLATFORM</p>
-    </div>
+  <div class="profile-icon">👤</div>
+</header>
 
-    <div class="login-box">
-
-        <h2>Welcome Back</h2>
-        <p class="subtitle">Login to your account</p>
-
-        <form id="loginForm">
-
-            <label>Email Address</label>
-            <input
-                type="email"
-                id="email"
-                placeholder="Enter your email"
-                required
-            >
-
-            <label>Password</label>
-            <input
-                type="password"
-                id="password"
-                placeholder="Enter your password"
-                required
-            >
-
-            <div class="forgot">
-                <a href="#" id="forgotPassword">Forgot Password?</a>
-            </div>
-
-            <button type="submit" class="login-btn">
-                LOGIN
-            </button>
-
-        </form>
-
-        <div class="signup">
-            Don't have an account?
-            <a href="signup.html">Sign Up</a>
-        </div>
-
-    </div>
-
-    <div class="footer">
-        © 2019 Coinexch.Biggest platform in Asian market.
-    </div>
-
+<div class="brand">
+  <h2>COINEXCH</h2>
+  <span>🔔</span>
 </div>
 
-</body>
-    
-<script type="module">
-import { initializeApp } from
-"https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+<section class="notice">
+  <div class="notice-title">📢 Important Notice</div>
+  <p>
+    Welcome to Coinexch! Please check the latest announcements.
+  </p>
+</section>
 
-import {
-  getAuth,
-  signInWithEmailAndPassword,
-  sendPasswordResetEmail
-} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+<section class="balance-card">
 
-const firebaseConfig = {
-  apiKey: "AIzaSyApnOIYQLSLSLYmKGaZ2hjfd7y892cfHfs",
-  authDomain: "coinexch.firebaseapp.com",
-  databaseURL: "https://coinexch-default-rtdb.asia-southeast1.firebasedatabase.app",
-  projectId: "coinexch",
-  storageBucket: "coinexch.firebasestorage.app",
-  messagingSenderId: "214577857064",
-  appId: "1:214577857064:web:98ed4c24d9cc282a446b1d",
-  measurementId: "G-ML4ME9V623"
-};
+  <div class="balance-label">WALLET BALANCE</div>
 
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
+  <div class="balance">1,000 Points</div>
 
-document.getElementById("loginForm")
-.addEventListener("submit", async (e) => {
-  e.preventDefault();
+  <div class="balance-sub">Educational Demo Balance</div>
 
-  const email = document.getElementById("email").value.trim();
-  const password = document.getElementById("password").value;
+  <div class="actions">
 
-  try {
-    await signInWithEmailAndPassword(auth, email, password);
-    window.location.href = "user-dashboard.html";
-  } catch (error) {
-    alert("Login failed: " + error.message);
-  }
-});
+    <div class="action" onclick="demoMessage()">
+      <span class="action-icon">⬇</span>
+      <strong>Deposit</strong>
+    </div>
 
-document.getElementById("forgotPassword")
-.addEventListener("click", async (e) => {
-  e.preventDefault();
+    <div class="action" onclick="demoMessage()">
+      <span class="action-icon">⬆</span>
+      <strong>Withdrawal</strong>
+    </div>
 
-  const email = document.getElementById("email").value.trim();
+  </div>
+</section>
 
-  if (!email) {
-    alert("Please enter your email first.");
-    return;
-  }
+<div class="section">
+  <h3>Recent Activity</h3>
+  <a href="history.html">View All →</a>
+</div>
 
-  try {
-    await sendPasswordResetEmail(auth, email);
-    alert("Password reset email sent.");
-  } catch (error) {
-    alert(error.message);
-  }
-});
+<section class="activity">
+  <div class="activity-row">
+    <strong>Demo Activity</strong>
+    <span>+500 Points</span>
+  </div>
+  <small>Sample record · Demo only</small>
+</section>
+
+<div class="demo-note">
+  COINEXCH EDUCATIONAL DEMO · NO REAL TRANSACTIONS
+</div>
+
+<nav class="bottom-nav">
+
+  <a href="user.html" class="nav-item active">
+    <span class="nav-icon">⌂</span>
+    Home
+  </a>
+
+  <a href="deposits.html" class="nav-item">
+    <span class="nav-icon">⇩</span>
+    Deposits
+  </a>
+
+  <a href="history.html" class="nav-item">
+    <span class="nav-icon">◷</span>
+    History
+  </a>
+
+  <a href="support.html" class="nav-item">
+    <span class="nav-icon">☏</span>
+    Support
+  </a>
+
+  <a href="profile.html" class="nav-item">
+    <span class="nav-icon">♙</span>
+    Profile
+  </a>
+
+</nav>
+
+<script>
+function demoMessage() {
+  alert("This is an educational demo. No real transaction is available.");
+}
 </script>
-</body>
-</html>
 
+</body>
 </html>
