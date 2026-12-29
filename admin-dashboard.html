@@ -3,267 +3,123 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Coinexch - Admin Dashboard</title>
+<title>Coinexch - Demo Deposit Requests</title>
 
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  font-family: Arial, sans-serif;
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  font-family:Arial,sans-serif;
+  background:#080f1e;
+  color:#fff;
 }
-
-body {
-  background: #0b1426;
-  color: #fff;
+header{
+  background:#101d32;
+  padding:18px;
+  border-bottom:1px solid #263957;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
 }
-
-header {
-  height: 65px;
-  background: #111e33;
-  border-bottom: 1px solid #344158;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 18px;
-  position: sticky;
-  top: 0;
-  z-index: 10;
+.logo{color:#f4c542;font-size:21px;font-weight:bold}
+.container{padding:18px;max-width:1100px;margin:auto}
+h2{margin-bottom:8px}
+.subtitle{color:#9aabc4;font-size:13px;margin-bottom:18px}
+.notice{
+  background:#17263e;
+  border:1px solid #334867;
+  padding:13px;
+  border-radius:10px;
+  color:#f4c542;
+  font-size:13px;
+  margin-bottom:18px;
 }
-
-.logo {
-  color: #e5bd65;
-  font-size: 21px;
-  font-weight: bold;
+.controls{
+  display:flex;
+  gap:10px;
+  margin-bottom:16px;
+  flex-wrap:wrap;
 }
-
-.admin-label {
-  font-size: 12px;
-  color: #e5bd65;
+input,select{
+  background:#101d32;
+  border:1px solid #344966;
+  color:white;
+  padding:12px;
+  border-radius:8px;
+  outline:none;
+  flex:1;
+  min-width:150px;
 }
-
-.menu-btn {
-  background: none;
-  border: none;
-  color: white;
-  font-size: 25px;
-  cursor: pointer;
+button{
+  background:#f4c542;
+  color:#111;
+  border:0;
+  padding:12px 17px;
+  border-radius:8px;
+  font-weight:bold;
+  cursor:pointer;
 }
-
-.layout {
-  display: flex;
-  min-height: calc(100vh - 65px);
+.card{
+  background:#101d32;
+  border:1px solid #293e5e;
+  border-radius:12px;
+  padding:16px;
+  margin-bottom:14px;
 }
-
-.sidebar {
-  width: 250px;
-  background: #111e33;
-  padding: 18px 12px;
-  transition: 0.3s;
-  flex-shrink: 0;
+.card-top{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-bottom:12px;
 }
-
-.profile {
-  text-align: center;
-  padding: 18px 5px;
-  border-bottom: 1px solid #344158;
-  margin-bottom: 15px;
+.status{
+  background:#59491d;
+  color:#ffe18a;
+  padding:6px 10px;
+  border-radius:20px;
+  font-size:12px;
+  height:max-content;
 }
-
-.avatar {
-  width: 55px;
-  height: 55px;
-  border-radius: 50%;
-  background: #e5bd65;
-  color: #101827;
-  display: grid;
-  place-items: center;
-  margin: auto auto 10px;
-  font-size: 24px;
-  font-weight: bold;
+.details{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+  gap:12px;
 }
-
-.profile p {
-  color: #aab5c5;
-  font-size: 12px;
-  margin-top: 5px;
+.detail{
+  background:#0b1528;
+  padding:11px;
+  border-radius:8px;
+  overflow-wrap:anywhere;
 }
-
-.nav a {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 14px 12px;
-  margin: 5px 0;
-  border-radius: 7px;
-  color: #dce3ed;
-  text-decoration: none;
-  font-size: 14px;
-  border: 1px solid transparent;
+.detail small{
+  display:block;
+  color:#91a3bd;
+  margin-bottom:6px;
 }
-
-.nav a:hover,
-.nav a.active {
-  background: #263650;
-  border-color: #c9a44f;
-  color: #e5bd65;
+.detail strong{font-size:14px}
+.proof{
+  display:inline-block;
+  margin-top:12px;
+  color:#f4c542;
 }
-
-.nav-icon {
-  width: 22px;
-  text-align: center;
-  font-size: 18px;
+.proof img{
+  display:block;
+  max-width:220px;
+  max-height:220px;
+  object-fit:contain;
+  margin-top:8px;
+  border-radius:8px;
 }
-
-main {
-  flex: 1;
-  padding: 24px;
-  min-width: 0;
+.empty,.loading,.error{
+  text-align:center;
+  padding:30px;
+  color:#a9b8ce;
 }
-
-.heading {
-  margin-bottom: 22px;
-}
-
-.heading h1 {
-  font-size: 25px;
-  margin-bottom: 7px;
-}
-
-.heading p {
-  color: #aab5c5;
-  font-size: 13px;
-}
-
-.demo-banner {
-  background: #25344b;
-  border-left: 4px solid #e5bd65;
-  padding: 13px;
-  border-radius: 6px;
-  color: #e5bd65;
-  font-size: 13px;
-  margin-bottom: 22px;
-}
-
-.stats {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 14px;
-  margin-bottom: 28px;
-}
-
-.stat-card {
-  background: #17243a;
-  border: 1px solid #344158;
-  padding: 18px;
-  border-radius: 10px;
-}
-
-.stat-card .icon {
-  font-size: 23px;
-  margin-bottom: 12px;
-}
-
-.stat-card h2 {
-  color: #e5bd65;
-  font-size: 26px;
-  margin-bottom: 6px;
-}
-
-.stat-card p {
-  color: #aab5c5;
-  font-size: 12px;
-}
-
-.section-title {
-  font-size: 18px;
-  margin-bottom: 14px;
-  color: #e5bd65;
-}
-
-.menu-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 13px;
-}
-
-.menu-card {
-  background: #17243a;
-  border: 1px solid #344158;
-  padding: 17px;
-  border-radius: 10px;
-  text-decoration: none;
-  color: white;
-  transition: 0.2s;
-}
-
-.menu-card:hover {
-  border-color: #e5bd65;
-  transform: translateY(-2px);
-}
-
-.menu-card .icon {
-  font-size: 25px;
-  margin-bottom: 12px;
-}
-
-.menu-card h3 {
-  font-size: 14px;
-  margin-bottom: 7px;
-}
-
-.menu-card p {
-  color: #aab5c5;
-  font-size: 11px;
-  line-height: 1.5;
-}
-
-.menu-card .arrow {
-  color: #e5bd65;
-  text-align: right;
-  margin-top: 10px;
-}
-
-footer {
-  margin-top: 35px;
-  padding: 18px 0;
-  border-top: 1px solid #344158;
-  text-align: center;
-  color: #8895a8;
-  font-size: 11px;
-}
-
-@media (min-width: 900px) {
-  .stats {
-    grid-template-columns: repeat(4, 1fr);
-  }
-
-  .menu-grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-
-@media (max-width: 650px) {
-  .sidebar {
-    position: fixed;
-    top: 65px;
-    left: -260px;
-    height: calc(100vh - 65px);
-    z-index: 9;
-    overflow-y: auto;
-  }
-
-  .sidebar.open {
-    left: 0;
-  }
-
-  main {
-    padding: 18px 13px;
-  }
-
-  .heading h1 {
-    font-size: 22px;
-  }
+.error{color:#ff9999}
+.back{
+  color:#f4c542;
+  text-decoration:none;
+  font-size:13px;
 }
 </style>
 </head>
@@ -271,166 +127,236 @@ footer {
 <body>
 
 <header>
-  <button class="menu-btn" onclick="toggleMenu()">☰</button>
-  <div class="logo">COINEXCH</div>
-  <div class="admin-label">ADMIN PANEL</div>
+  <div class="logo">COINEXCH ADMIN</div>
+  <a class="back" href="admin-dashboard.html">← Dashboard</a>
 </header>
 
-<div class="layout">
+<div class="container">
 
-<aside class="sidebar" id="sidebar">
+  <h2>Demo Deposit Requests</h2>
+  <p class="subtitle">View submitted demo records</p>
 
-  <div class="profile">
-    <div class="avatar">A</div>
-    <h3>Administrator</h3>
-    <p>Demo Admin Panel</p>
+  <div class="notice">
+    Demo mode only — these records do not represent real payments
+    or authorize any balance changes.
   </div>
 
-  <nav class="nav">
+  <div class="controls">
+    <input id="searchInput" type="text"
+      placeholder="Search email or UID...">
 
-    <a href="admin-dashboard.html" class="active">
-      <span class="nav-icon">⌂</span> Dashboard
-    </a>
+    <select id="statusFilter">
+      <option value="all">All Status</option>
+      <option value="pending">Pending</option>
+      <option value="approved">Approved (Demo)</option>
+      <option value="rejected">Rejected (Demo)</option>
+    </select>
 
-    <a href="manage-users.html">
-      <span class="nav-icon">👥</span> Manage Users
-    </a>
-
-    <a href="deposit-requests.html">
-      <span class="nav-icon">📥</span> Deposit Requests
-    </a>
-
-    <a href="withdrawal-requests.html">
-      <span class="nav-icon">📤</span> Withdrawal Requests
-    </a>
-
-    <a href="support.html">
-      <span class="nav-icon">🎧</span> Support
-    </a>
-
-    <!-- UPDATED DEPOSIT METHOD LINK -->
-    <a href="admin-deposit-methods.html">
-      <span class="nav-icon">🏦</span> Deposit Methods
-    </a>
-
-    <a href="withdrawal-methods.html">
-      <span class="nav-icon">💳</span> Withdrawal Methods
-    </a>
-
-    <a href="user-details.html">
-      <span class="nav-icon">👤</span> Users Account Details
-    </a>
-
-  </nav>
-
-</aside>
-
-<main>
-
-  <div class="heading">
-    <h1>Dashboard Overview</h1>
-    <p>Welcome to Coinexch Demo Administration</p>
+    <button id="refreshBtn">Refresh</button>
   </div>
 
-  <div class="demo-banner">
-    ⚠ DEMO MODE — All figures and requests shown here are sample data.
+  <div id="requestList">
+    <div class="loading">Loading demo records...</div>
   </div>
 
-  <div class="stats">
-
-    <div class="stat-card">
-      <div class="icon">👥</div>
-      <h2>1,250</h2>
-      <p>Total Demo Users</p>
-    </div>
-
-    <div class="stat-card">
-      <div class="icon">📋</div>
-      <h2>08</h2>
-      <p>Pending Demo Requests</p>
-    </div>
-
-    <div class="stat-card">
-      <div class="icon">🎧</div>
-      <h2>12</h2>
-      <p>Support Messages</p>
-    </div>
-
-    <div class="stat-card">
-      <div class="icon">🟢</div>
-      <h2>24</h2>
-      <p>Active Demo Sessions</p>
-    </div>
-
-  </div>
-
-  <h2 class="section-title">Management Menu</h2>
-
-  <div class="menu-grid">
-
-    <a href="manage-users.html" class="menu-card">
-      <div class="icon">👥</div>
-      <h3>Manage Users</h3>
-      <p>View sample user records and demo profiles.</p>
-      <div class="arrow">Open →</div>
-    </a>
-
-    <a href="deposit-requests.html" class="menu-card">
-      <div class="icon">📥</div>
-      <h3>Deposit Requests</h3>
-      <p>View fictional deposit request examples.</p>
-      <div class="arrow">Open →</div>
-    </a>
-
-    <a href="withdrawal-requests.html" class="menu-card">
-      <div class="icon">📤</div>
-      <h3>Withdrawal Requests</h3>
-      <p>View fictional withdrawal request examples.</p>
-      <div class="arrow">Open →</div>
-    </a>
-
-    <a href="support.html" class="menu-card">
-      <div class="icon">🎧</div>
-      <h3>Support</h3>
-      <p>View and organize demo support messages.</p>
-      <div class="arrow">Open →</div>
-    </a>
-
-    <!-- UPDATED DEPOSIT METHOD CARD -->
-    <a href="admin-deposit-methods.html" class="menu-card">
-      <div class="icon">🏦</div>
-      <h3>Deposit Methods</h3>
-      <p>Manage sample deposit method information.</p>
-      <div class="arrow">Open →</div>
-    </a>
-
-    <a href="withdrawal-methods.html" class="menu-card">
-      <div class="icon">💳</div>
-      <h3>Withdrawal Methods</h3>
-      <p>View sample method information.</p>
-      <div class="arrow">Open →</div>
-    </a>
-
-    <a href="user-details.html" class="menu-card">
-      <div class="icon">👤</div>
-      <h3>Users Account Details</h3>
-      <p>View fictional user profile information.</p>
-      <div class="arrow">Open →</div>
-    </a>
-
-  </div>
-
-  <footer>
-    © 2019 Coinexch Demo Admin Panel | Version 1.0
-  </footer>
-
-</main>
 </div>
 
-<script>
-function toggleMenu() {
-  document.getElementById("sidebar").classList.toggle("open");
+<script type="module">
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+
+import {
+  getAuth,
+  onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+
+import {
+  getDatabase,
+  ref,
+  onValue
+} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyApnOIYQLSLSLYmKGaZ2hjfd7y892cfHfs",
+  authDomain: "coinexch.firebaseapp.com",
+  databaseURL: "https://coinexch-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "coinexch",
+  storageBucket: "coinexch.firebasestorage.app",
+  messagingSenderId: "214577857064",
+  appId: "1:214577857064:web:98ed4c24d9cc282a446b1d",
+  measurementId: "G-ML4ME9V623"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getDatabase(app);
+
+const requestList = document.getElementById("requestList");
+const searchInput = document.getElementById("searchInput");
+const statusFilter = document.getElementById("statusFilter");
+const refreshBtn = document.getElementById("refreshBtn");
+
+let allRequests = [];
+let stopListening = null;
+
+function safeText(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#039;"
+  }[char]));
 }
+
+function formatDate(timestamp) {
+  if (!timestamp) return "Not available";
+  const date = new Date(Number(timestamp));
+  return isNaN(date.getTime())
+    ? "Not available"
+    : date.toLocaleString();
+}
+
+function renderRequests() {
+  const search = searchInput.value.trim().toLowerCase();
+  const status = statusFilter.value;
+
+  const filtered = allRequests.filter(item => {
+    const matchesSearch =
+      String(item.email || "").toLowerCase().includes(search) ||
+      String(item.uid || "").toLowerCase().includes(search);
+
+    const matchesStatus =
+      status === "all" ||
+      String(item.status || "").toLowerCase() === status;
+
+    return matchesSearch && matchesStatus;
+  });
+
+  if (!filtered.length) {
+    requestList.innerHTML =
+      '<div class="empty">No matching demo requests found.</div>';
+    return;
+  }
+
+  requestList.innerHTML = filtered.map(item => {
+    const amount = safeText(item.amount);
+    const email = safeText(item.email);
+    const uid = safeText(item.uid);
+    const method = safeText(item.methodName);
+    const reference = safeText(item.demoReferenceId);
+    const state = safeText(item.status || "pending");
+    const date = safeText(formatDate(item.createdAt));
+
+    const screenshot = item.screenshotURL
+      ? `<div class="proof">
+           Sample screenshot:
+           <br>
+           <a href="${safeText(item.screenshotURL)}"
+              target="_blank" rel="noopener noreferrer">
+             <img src="${safeText(item.screenshotURL)}"
+                  alt="Demo proof image">
+           </a>
+         </div>`
+      : "";
+
+    return `
+      <div class="card">
+        <div class="card-top">
+          <strong>Demo Request</strong>
+          <span class="status">${state}</span>
+        </div>
+
+        <div class="details">
+          <div class="detail">
+            <small>User Email</small>
+            <strong>${email}</strong>
+          </div>
+
+          <div class="detail">
+            <small>User UID</small>
+            <strong>${uid}</strong>
+          </div>
+
+          <div class="detail">
+            <small>Demo Method</small>
+            <strong>${method}</strong>
+          </div>
+
+          <div class="detail">
+            <small>Demo Amount</small>
+            <strong>${amount}</strong>
+          </div>
+
+          <div class="detail">
+            <small>Demo Reference ID</small>
+            <strong>${reference}</strong>
+          </div>
+
+          <div class="detail">
+            <small>Submitted At</small>
+            <strong>${date}</strong>
+          </div>
+        </div>
+
+        ${screenshot}
+      </div>
+    `;
+  }).join("");
+}
+
+function startListening() {
+  if (stopListening) stopListening();
+
+  requestList.innerHTML =
+    '<div class="loading">Loading demo records...</div>';
+
+  const requestsRef = ref(db, "demoDepositRequests");
+
+  stopListening = onValue(
+    requestsRef,
+    snapshot => {
+      allRequests = [];
+
+      if (snapshot.exists()) {
+        snapshot.forEach(child => {
+          allRequests.push({
+            id: child.key,
+            ...child.val()
+          });
+        });
+      }
+
+      allRequests.sort(
+        (a,b) => Number(b.createdAt || 0) -
+                 Number(a.createdAt || 0)
+      );
+
+      renderRequests();
+    },
+    error => {
+      console.error(error);
+      requestList.innerHTML =
+        '<div class="error">Unable to load records. Check Firebase Database Rules and admin access.</div>';
+    }
+  );
+}
+
+onAuthStateChanged(auth, user => {
+  if (!user) {
+    requestList.innerHTML =
+      '<div class="error">Please login with your authorized admin account.</div>';
+    if (stopListening) stopListening();
+    return;
+  }
+
+  startListening();
+});
+
+searchInput.addEventListener("input", renderRequests);
+statusFilter.addEventListener("change", renderRequests);
+refreshBtn.addEventListener("click", startListening);
+
 </script>
 
 </body>
