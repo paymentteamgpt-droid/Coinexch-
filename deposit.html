@@ -2,134 +2,177 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Coinexch - Demo Deposit</title>
 
 <style>
-*{box-sizing:border-box;font-family:Arial}
+*{margin:0;padding:0;box-sizing:border-box}
 body{
- margin:0;padding:18px;
- background:#07111f;color:white;
+  font-family:Arial,sans-serif;
+  background:#080f1e;
+  color:#fff;
+  padding-bottom:30px;
 }
-.container{max-width:600px;margin:auto}
-h2{color:#edc45e}
-.card{
- background:#101d30;border:1px solid #34455e;
- border-radius:13px;padding:18px;margin:15px 0;
+header{
+  background:#101d32;
+  padding:18px;
+  border-bottom:1px solid #293e5e;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
 }
-.method{
- background:#172840;border:1px solid #34455e;
- border-radius:10px;padding:16px;margin:12px 0;
+.logo{color:#f4c542;font-size:21px;font-weight:bold}
+.back{color:#f4c542;text-decoration:none;font-size:13px}
+.container{max-width:650px;margin:auto;padding:18px}
+h2{margin-bottom:7px}
+.subtitle{color:#9aabc4;font-size:13px;margin-bottom:18px}
+.notice{
+  background:#17263e;
+  border:1px solid #344966;
+  color:#f4c542;
+  padding:13px;
+  border-radius:10px;
+  font-size:13px;
+  margin-bottom:18px;
+  line-height:1.5;
 }
-.method h3{color:#edc45e;margin-top:0}
-.status{color:#55dd99;font-size:13px}
-.info{color:#aab6c7;line-height:1.6;font-size:13px}
+.section{
+  background:#101d32;
+  border:1px solid #293e5e;
+  padding:17px;
+  border-radius:12px;
+  margin-bottom:17px;
+}
+.section h3{margin-bottom:15px;font-size:17px}
 label{
- display:block;margin:15px 0 7px;
- color:#edc45e;font-size:14px;font-weight:bold;
+  display:block;
+  color:#b9c7dc;
+  font-size:13px;
+  margin-bottom:7px;
 }
 input,select{
- width:100%;padding:13px;
- background:#071729;color:white;
- border:1px solid #34455e;border-radius:8px;
- outline:none;
+  width:100%;
+  padding:13px;
+  border:1px solid #344966;
+  border-radius:8px;
+  background:#0b1528;
+  color:white;
+  outline:none;
+  margin-bottom:15px;
 }
-input[type=file]{font-size:12px}
+.method{
+  background:#0b1528;
+  border:1px solid #344966;
+  border-radius:9px;
+  padding:13px;
+  margin-bottom:10px;
+  cursor:pointer;
+}
+.method.selected{border-color:#f4c542}
+.method strong{color:#f4c542}
+.method small{
+  display:block;
+  color:#9aabc4;
+  margin-top:6px;
+  overflow-wrap:anywhere;
+}
 button{
- background:#edc45e;color:#07111f;
- padding:13px 18px;border:0;
- border-radius:8px;font-weight:bold;
- width:100%;cursor:pointer;margin-top:15px;
+  width:100%;
+  padding:14px;
+  border:0;
+  border-radius:8px;
+  background:#f4c542;
+  color:#111;
+  font-size:15px;
+  font-weight:bold;
+  cursor:pointer;
 }
 button:disabled{opacity:.5;cursor:not-allowed}
-.hidden{display:none}
-#message{
- padding:12px;border-radius:8px;
- margin-top:12px;font-size:13px;line-height:1.5;
+.message{
+  margin-top:13px;
+  padding:12px;
+  border-radius:8px;
+  display:none;
+  font-size:13px;
+  line-height:1.5;
 }
-.success{background:#123c2c;color:#65e6a6}
-.error{background:#49212a;color:#ffb4b4}
-.preview{
- max-width:100%;max-height:200px;
- margin-top:10px;border-radius:8px;
- display:none;
+.success{display:block;background:#123c2d;color:#8ff0b9}
+.error{display:block;background:#491e28;color:#ffadb6}
+.request{
+  background:#0b1528;
+  border:1px solid #293e5e;
+  padding:13px;
+  border-radius:9px;
+  margin-bottom:10px;
+  overflow-wrap:anywhere;
 }
+.request p{font-size:13px;color:#bdc9dc;margin-top:7px}
+.status{
+  color:#f4c542;
+  font-weight:bold;
+}
+.empty{color:#9aabc4;font-size:13px;text-align:center;padding:15px}
 </style>
 </head>
 
 <body>
+
+<header>
+  <div class="logo">COINEXCH</div>
+  <a href="user-dashboard.html" class="back">← Dashboard</a>
+</header>
+
 <div class="container">
 
-<h2>COINEXCH</h2>
-<p class="info">Demo Deposit Request</p>
+  <h2>Demo Deposit</h2>
+  <p class="subtitle">Submit a demo deposit record</p>
 
-<div class="card">
-<h3>Available Demo Methods</h3>
-<p class="info">
-These are virtual demonstration methods only.
-Do not make real payments or upload real payment receipts.
-</p>
-<div id="methodList">Loading methods...</div>
-</div>
+  <div class="notice">
+    Demo mode only. No real payment is processed and no real
+    money or account balance is credited.
+  </div>
 
-<div class="card hidden" id="requestCard">
-<h3>Submit Demo Request</h3>
+  <div class="section">
+    <h3>Available Demo Methods</h3>
+    <div id="methodsList">
+      <div class="empty">Loading methods...</div>
+    </div>
+  </div>
 
-<form id="depositForm">
+  <div class="section">
+    <h3>Submit Demo Request</h3>
 
-<label>Select Demo Method</label>
-<select id="selectedMethod" required>
-<option value="">Choose Method</option>
-</select>
+    <form id="depositForm">
 
-<label>Demo Coin Amount</label>
-<input
- type="number"
- id="amount"
- min="1"
- step="1"
- placeholder="Enter demo coin amount"
- required
->
+      <label>Selected Demo Method</label>
+      <input type="text" id="selectedMethod"
+        placeholder="Select a method above" readonly required>
 
-<label>Demo TXID / Reference ID</label>
-<input
- type="text"
- id="txid"
- maxlength="100"
- placeholder="Enter demo reference ID"
- required
->
+      <label>Demo Amount</label>
+      <input type="number" id="amount"
+        placeholder="Enter demo amount"
+        min="1" step="1" required>
 
-<label>Demo Screenshot (Optional)</label>
-<input
- type="file"
- id="screenshot"
- accept="image/jpeg,image/png,image/webp"
->
+      <label>Demo Reference ID</label>
+      <input type="text" id="reference"
+        placeholder="Enter sample reference ID"
+        maxlength="100" required>
 
-<img id="preview" class="preview">
+      <button type="submit" id="submitBtn">
+        Submit Demo Request
+      </button>
 
-<p class="info">
-Maximum image size: 2 MB.
-Use a sample/demo screenshot only, not a real payment receipt.
-</p>
+      <div id="message" class="message"></div>
 
-<button type="submit" id="submitBtn">
-Submit Demo Request
-</button>
+    </form>
+  </div>
 
-<div id="message"></div>
-
-</form>
-</div>
-
-<div class="card">
-<h3>My Demo Requests</h3>
-<div id="myRequests" class="info">
-Loading requests...
-</div>
-</div>
+  <div class="section">
+    <h3>My Demo Requests</h3>
+    <div id="myRequests">
+      <div class="empty">Loading requests...</div>
+    </div>
+  </div>
 
 </div>
 
@@ -139,335 +182,268 @@ import {initializeApp}
 from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
 
 import {
- getAuth,
- onAuthStateChanged
+  getAuth,
+  onAuthStateChanged
 }
 from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
 
 import {
- getDatabase,
- ref,
- onValue,
- push,
- set
+  getDatabase,
+  ref,
+  onValue,
+  push,
+  set
 }
 from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
 
-import {
- getStorage,
- ref as storageRef,
- uploadBytes,
- getDownloadURL
-}
-from "https://www.gstatic.com/firebasejs/10.7.1/firebase-storage.js";
-
 const firebaseConfig = {
- apiKey: "AIzaSyApnOIYQLSLSLYmKGaZ2hjfd7y892cfHfs",
- authDomain: "coinexch.firebaseapp.com",
- databaseURL: "https://coinexch-default-rtdb.asia-southeast1.firebasedatabase.app",
- projectId: "coinexch",
- storageBucket: "coinexch.firebasestorage.app",
- messagingSenderId: "214577857064",
- appId: "1:214577857064:web:98ed4c24d9cc282a446b1d",
- measurementId: "G-ML4ME9V623"
+  apiKey: "AIzaSyApnOIYQLSLSLYmKGaZ2hjfd7y892cfHfs",
+  authDomain: "coinexch.firebaseapp.com",
+  databaseURL: "https://coinexch-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "coinexch",
+  storageBucket: "coinexch.firebasestorage.app",
+  messagingSenderId: "214577857064",
+  appId: "1:214577857064:web:98ed4c24d9cc282a446b1d",
+  measurementId: "G-ML4ME9V623"
 };
 
-const app=initializeApp(firebaseConfig);
-const auth=getAuth(app);
-const db=getDatabase(app);
-const storage=getStorage(app);
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getDatabase(app);
 
-const methodList=document.getElementById("methodList");
-const requestCard=document.getElementById("requestCard");
-const selectedMethod=document.getElementById("selectedMethod");
-const form=document.getElementById("depositForm");
-const submitBtn=document.getElementById("submitBtn");
-const message=document.getElementById("message");
-const screenshot=document.getElementById("screenshot");
-const preview=document.getElementById("preview");
-const myRequests=document.getElementById("myRequests");
+const methodsList = document.getElementById("methodsList");
+const myRequests = document.getElementById("myRequests");
+const selectedMethod = document.getElementById("selectedMethod");
+const amount = document.getElementById("amount");
+const reference = document.getElementById("reference");
+const form = document.getElementById("depositForm");
+const submitBtn = document.getElementById("submitBtn");
+const message = document.getElementById("message");
 
-let currentUser=null;
-let availableMethods={};
-
-function escapeHTML(value){
- return String(value).replace(/[&<>"']/g,c=>({
- "&":"&amp;","<":"&lt;",">":"&gt;",
- '"':"&quot;","'":"&#39;"
- })[c]);
-}
+let currentUser = null;
+let methods = [];
+let selectedMethodId = null;
 
 function showMessage(text,type){
- message.textContent=text;
- message.className=type;
+  message.textContent = text;
+  message.className = "message " + type;
 }
 
-onAuthStateChanged(auth,user=>{
-
- if(!user){
-  window.location.replace("login.html");
-  return;
- }
-
- currentUser=user;
-
- loadMethods();
- loadMyRequests();
-
-});
+function escapeHTML(value){
+  return String(value ?? "").replace(/[&<>"']/g,c=>({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#039;"
+  }[c]));
+}
 
 function loadMethods(){
+  onValue(ref(db,"demoDepositMethods"),snapshot=>{
+    methods = [];
+    methodsList.innerHTML = "";
 
- const methodsRef=ref(db,"demoDepositMethods");
+    if(!snapshot.exists()){
+      methodsList.innerHTML =
+        '<div class="empty">No demo methods available.</div>';
+      return;
+    }
 
- onValue(methodsRef,snapshot=>{
+    snapshot.forEach(child=>{
+      const item = child.val();
 
-  availableMethods={};
-  selectedMethod.innerHTML=
-  '<option value="">Choose Method</option>';
+      if(item && item.status === "active"){
+        methods.push({
+          id:child.key,
+          ...item
+        });
+      }
+    });
 
-  methodList.innerHTML="";
+    if(methods.length === 0){
+      methodsList.innerHTML =
+        '<div class="empty">No active demo methods available.</div>';
+      return;
+    }
 
-  const methods=snapshot.val()||{};
+    methods.forEach(method=>{
+      const div = document.createElement("div");
+      div.className = "method";
 
-  Object.entries(methods).forEach(([id,item])=>{
+      const name = document.createElement("strong");
+      name.textContent = method.name || method.methodName || "Demo Method";
 
-   if(!item || item.status!=="active")return;
+      const description = document.createElement("small");
+      description.textContent =
+        method.details || method.description || "Demo method available";
 
-   availableMethods[id]=item;
+      div.append(name,description);
 
-   const option=document.createElement("option");
-   option.value=id;
-   option.textContent=item.name||"Demo Method";
-   selectedMethod.appendChild(option);
+      div.addEventListener("click",()=>{
+        document.querySelectorAll(".method").forEach(el=>{
+          el.classList.remove("selected");
+        });
 
-   const card=document.createElement("div");
-   card.className="method";
+        div.classList.add("selected");
+        selectedMethodId = method.id;
+        selectedMethod.value = name.textContent;
+      });
 
-   const title=document.createElement("h3");
-   title.textContent=item.name||"Demo Method";
-
-   const status=document.createElement("p");
-   status.className="status";
-   status.textContent="● Active";
-
-   const info=document.createElement("p");
-   info.className="info";
-   info.textContent="Virtual demonstration method";
-
-   card.append(title,status,info);
-   methodList.appendChild(card);
-
+      methodsList.appendChild(div);
+    });
+  },error=>{
+    console.error(error);
+    methodsList.innerHTML =
+      '<div class="empty">Unable to load methods. Check database access.</div>';
   });
+}
 
-  if(Object.keys(availableMethods).length===0){
-   methodList.textContent="No active demo methods available.";
-   requestCard.classList.add("hidden");
+function loadMyRequests(uid){
+  onValue(ref(db,"demoDepositRequests"),snapshot=>{
+    myRequests.innerHTML = "";
+
+    if(!snapshot.exists()){
+      myRequests.innerHTML =
+        '<div class="empty">No demo requests yet.</div>';
+      return;
+    }
+
+    let found = false;
+    const records = [];
+
+    snapshot.forEach(child=>{
+      const item = child.val();
+
+      if(item && item.uid === uid){
+        records.push(item);
+      }
+    });
+
+    records.sort((a,b)=>
+      Number(b.createdAt || 0) - Number(a.createdAt || 0)
+    );
+
+    records.forEach(item=>{
+      found = true;
+
+      const div = document.createElement("div");
+      div.className = "request";
+
+      const title = document.createElement("strong");
+      title.textContent = item.methodName || "Demo Method";
+
+      const amountLine = document.createElement("p");
+      amountLine.textContent = "Demo Amount: " + (item.amount ?? "");
+
+      const referenceLine = document.createElement("p");
+      referenceLine.textContent =
+        "Reference ID: " + (item.demoReferenceId || "");
+
+      const statusLine = document.createElement("p");
+      statusLine.className = "status";
+      statusLine.textContent =
+        "Status: " + (item.status || "pending");
+
+      const dateLine = document.createElement("p");
+      dateLine.textContent = item.createdAt
+        ? "Date: " + new Date(item.createdAt).toLocaleString()
+        : "Date: Not available";
+
+      div.append(title,amountLine,referenceLine,statusLine,dateLine);
+      myRequests.appendChild(div);
+    });
+
+    if(!found){
+      myRequests.innerHTML =
+        '<div class="empty">No demo requests yet.</div>';
+    }
+
+  },error=>{
+    console.error(error);
+    myRequests.innerHTML =
+      '<div class="empty">Unable to load your demo requests.</div>';
+  });
+}
+
+form.addEventListener("submit",async event=>{
+  event.preventDefault();
+
+  if(!currentUser){
+    showMessage("Please login first.","error");
+    return;
+  }
+
+  const chosenMethod = methods.find(m=>m.id === selectedMethodId);
+  const demoAmount = Number(amount.value);
+  const demoReference = reference.value.trim();
+
+  if(!chosenMethod){
+    showMessage("Please select an active demo method.","error");
+    return;
+  }
+
+  if(!Number.isSafeInteger(demoAmount) || demoAmount <= 0){
+    showMessage("Enter a valid positive demo amount.","error");
+    return;
+  }
+
+  if(!demoReference){
+    showMessage("Enter a demo reference ID.","error");
+    return;
+  }
+
+  submitBtn.disabled = true;
+  submitBtn.textContent = "Submitting...";
+
+  try{
+    const requestRef = push(ref(db,"demoDepositRequests"));
+
+    await set(requestRef,{
+      uid:currentUser.uid,
+      email:currentUser.email || "",
+      methodId:chosenMethod.id,
+      methodName:chosenMethod.name || chosenMethod.methodName || "Demo Method",
+      amount:demoAmount,
+      demoReferenceId:demoReference,
+      status:"pending",
+      type:"demo_deposit",
+      createdAt:Date.now()
+    });
+
+    showMessage("Demo request submitted successfully.","success");
+    form.reset();
+    selectedMethodId = null;
+    selectedMethod.value = "";
+
+    document.querySelectorAll(".method").forEach(el=>{
+      el.classList.remove("selected");
+    });
+
+  }catch(error){
+    console.error(error);
+    showMessage("Request failed: " + error.message,"error");
+  }
+
+  submitBtn.disabled = false;
+  submitBtn.textContent = "Submit Demo Request";
+});
+
+onAuthStateChanged(auth,user=>{
+  if(user){
+    currentUser = user;
+    loadMethods();
+    loadMyRequests(user.uid);
   }else{
-   requestCard.classList.remove("hidden");
+    currentUser = null;
+    methodsList.innerHTML =
+      '<div class="empty">Please login to continue.</div>';
+    myRequests.innerHTML =
+      '<div class="empty">Please login to view requests.</div>';
   }
-
- },error=>{
-  methodList.textContent="Unable to load methods: "+error.message;
- });
-
-}
-
-// IMAGE PREVIEW
-screenshot.addEventListener("change",()=>{
-
- const file=screenshot.files[0];
-
- preview.style.display="none";
-
- if(!file)return;
-
- if(!["image/jpeg","image/png","image/webp"].includes(file.type)){
-  alert("Only JPG, PNG and WEBP images allowed.");
-  screenshot.value="";
-  return;
- }
-
- if(file.size>2*1024*1024){
-  alert("Image must be below 2 MB.");
-  screenshot.value="";
-  return;
- }
-
- preview.src=URL.createObjectURL(file);
- preview.style.display="block";
-
 });
-
-// SUBMIT DEMO REQUEST
-form.addEventListener("submit",async e=>{
-
- e.preventDefault();
-
- if(!currentUser){
-  showMessage("Please login first.","error");
-  return;
- }
-
- const methodId=selectedMethod.value;
- const method=availableMethods[methodId];
-
- const amount=Number(document.getElementById("amount").value);
- const txid=document.getElementById("txid").value.trim();
- const file=screenshot.files[0];
-
- if(!method){
-  showMessage("Please select an active demo method.","error");
-  return;
- }
-
- if(!Number.isFinite(amount)||amount<=0){
-  showMessage("Enter a valid demo coin amount.","error");
-  return;
- }
-
- if(!txid){
-  showMessage("Enter a demo reference ID.","error");
-  return;
- }
-
- if(file && (
-  !["image/jpeg","image/png","image/webp"].includes(file.type)||
-  file.size>2*1024*1024
-  )){
-  showMessage("Invalid image or image exceeds 2 MB.","error");
-  return;
- }
-
- submitBtn.disabled=true;
- submitBtn.textContent="Submitting...";
-
- try{
-
-  const requestRef=push(ref(db,"demoDepositRequests"));
-  const requestId=requestRef.key;
-
-  let screenshotURL="";
-
-  if(file){
-
-   const imageRef=storageRef(
-    storage,
-    "demoDepositProofs/"+currentUser.uid+"/"+requestId+"/"+Date.now()
-   );
-
-   const upload=await uploadBytes(imageRef,file);
-   screenshotURL=await getDownloadURL(upload.ref);
-
-  }
-
-  await set(requestRef,{
-
-   uid:currentUser.uid,
-   email:currentUser.email||"",
-   methodId:methodId,
-   methodName:method.name||"Demo Method",
-   amount:amount,
-   demoReferenceId:txid,
-   screenshotURL:screenshotURL,
-   status:"pending",
-   type:"demo_deposit",
-   createdAt:Date.now()
-
-  });
-
-  showMessage(
-   "Demo request submitted successfully. Waiting for admin review.",
-   "success"
-  );
-
-  form.reset();
-  preview.style.display="none";
-
-  loadMyRequests();
-
- }catch(error){
-
-  console.error(error);
-
-  showMessage(
-   "Request failed: "+error.message,
-   "error"
-  );
-
- }finally{
-
-  submitBtn.disabled=false;
-  submitBtn.textContent="Submit Demo Request";
-
- }
-
-});
-
-// USER REQUEST HISTORY
-function loadMyRequests(){
-
- const requestsRef=ref(db,"demoDepositRequests");
-
- onValue(requestsRef,snapshot=>{
-
-  myRequests.innerHTML="";
-
-  if(!snapshot.exists()){
-   myRequests.textContent="No demo requests yet.";
-   return;
-  }
-
-  let found=false;
-
-  Object.entries(snapshot.val()).reverse().forEach(([id,item])=>{
-
-   if(item.uid!==currentUser.uid)return;
-
-   found=true;
-
-   const card=document.createElement("div");
-   card.className="method";
-
-   const title=document.createElement("h3");
-   title.textContent=item.methodName||"Demo Method";
-
-   const details=document.createElement("p");
-   details.className="info";
-   details.textContent=
-    "Amount: "+item.amount+
-    " | Reference: "+item.demoReferenceId+
-    " | Status: "+(item.status||"pending").toUpperCase();
-
-   card.append(title,details);
-
-   if(item.screenshotURL){
-
-    const link=document.createElement("a");
-    link.href=item.screenshotURL;
-    link.target="_blank";
-    link.rel="noopener noreferrer";
-    link.textContent="View uploaded demo screenshot";
-    link.style.color="#edc45e";
-    card.appendChild(link);
-
-   }
-
-   myRequests.appendChild(card);
-
-  });
-
-  if(!found){
-   myRequests.textContent="No demo requests yet.";
-  }
-
- },error=>{
-  myRequests.textContent="Unable to load requests.";
-  console.error(error);
- });
-
-}
 
 </script>
+
 </body>
 </html>
