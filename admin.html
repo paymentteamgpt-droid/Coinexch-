@@ -14,13 +14,14 @@ height:65px;background:#111c30;
 border-bottom:1px solid #344158;
 display:flex;align-items:center;
 justify-content:space-between;padding:0 20px;
+position:sticky;top:0;z-index:10;
 }
 .logo{font-size:23px;font-weight:bold;color:#e8bd59}
 .admin{color:#d8b65d;font-size:13px}
 .layout{display:flex;min-height:calc(100vh - 65px)}
 .sidebar{
 width:220px;background:#101a2c;
-padding:22px 12px;
+padding:22px 12px;flex-shrink:0;
 }
 .sidebar button{
 display:block;width:100%;padding:14px;
@@ -49,11 +50,10 @@ background:#142138;border:1px solid #293951;
 border-radius:12px;padding:20px;margin-bottom:20px;
 }
 .panel h3{margin-bottom:17px;color:#e9c46a}
-table{width:100%;border-collapse:collapse}
+table{width:100%;border-collapse:collapse;min-width:550px}
 th,td{
 padding:13px 8px;text-align:left;
-border-bottom:1px solid #293951;
-font-size:13px;
+border-bottom:1px solid #293951;font-size:13px;
 }
 th{color:#e8bd59}
 td{color:#c5d0df}
@@ -66,6 +66,23 @@ background:#29253a;border:1px solid #67532d;
 padding:12px;border-radius:8px;
 color:#e8c66f;font-size:12px;margin-bottom:20px;
 }
+.table-wrap{overflow-x:auto}
+input{
+width:100%;padding:12px;margin:8px 0 15px;
+background:#080e1b;border:1px solid #344158;
+color:white;border-radius:7px;
+}
+label{font-size:13px;color:#b9c5d5}
+.btn{
+padding:8px 12px;border:0;border-radius:6px;
+cursor:pointer;font-weight:bold;margin:2px;
+}
+.approve{background:#246d4d;color:white}
+.reject{background:#873b49;color:white}
+.disabled{background:#344158;color:#aeb8c8}
+.primary{background:#d6b050;color:#101a2c}
+.actions{display:flex;gap:5px;flex-wrap:wrap}
+footer{text-align:center;padding:20px;color:#718096;font-size:11px}
 @media(max-width:650px){
 .layout{display:block}
 .sidebar{width:100%;display:flex;overflow-x:auto;padding:10px}
@@ -89,14 +106,21 @@ main{padding:15px}
 <aside class="sidebar">
 <button class="active" onclick="openPage('overview',this)">▣ Overview</button>
 <button onclick="openPage('users',this)">♙ Users</button>
-<button onclick="openPage('orders',this)">⇄Orders</button>
+<button onclick="openPage('orders',this)">⇄ Orders</button>
 <button onclick="openPage('activity',this)">◷ Activity</button>
+<button onclick="openPage('balance',this)">💰 Test Balance</button>
+<button onclick="openPage('transactions',this)">📋 Transactions</button>
+<button onclick="logout()">🚪 Logout</button>
 </aside>
 
 <main>
 
+<div id="loading">Checking admin access...</div>
+
+<div id="dashboard" style="display:none">
+
 <div class="notice">
-ADMIN PANEL — you can contact @cloudrupee telegram I'd 
+COINEXCH ADMIN PANEL — Educational demo mode. Virtual test credits only.
 </div>
 
 <section id="overview" class="section active">
@@ -104,22 +128,10 @@ ADMIN PANEL — you can contact @cloudrupee telegram I'd
 <p class="sub">Welcome to Coinexch Administration</p>
 
 <div class="cards">
-<div class="card">
-<small>Total Users</small>
-<h2>1,250</h2>
-</div>
-<div class="card">
-<small>Orders</small>
-<h2>3,480</h2>
-</div>
-<div class="card">
-<small> Volume</small>
-<h2>₹25.8L</h2>
-</div>
-<div class="card">
-<small>Platform Status</small>
-<h2 style="font-size:19px">ONLINE</h2>
-</div>
+<div class="card"><small>Total Users</small><h2 id="totalUsers">0</h2></div>
+<div class="card"><small>Active Users</small><h2 id="activeUsers">0</h2></div>
+<div class="card"><small>Deposit Requests</small><h2 id="totalDeposits">0</h2></div>
+<div class="card"><small>Pending Requests</small><h2 id="pendingDeposits">0</h2></div>
 </div>
 
 <div class="panel">
@@ -127,68 +139,332 @@ ADMIN PANEL — you can contact @cloudrupee telegram I'd
 <p style="color:#aab8cb;font-size:14px;line-height:2">
 Platform: Coinexch<br>
 Environment: Demo<br>
-Currency Display: INR / USDT<br>
-Authentication: Not Connected<br>
-Database: Not Connected
+Authentication: <span class="status">Connected</span><br>
+Database: <span class="status">Connected</span><br>
+Wallet: Virtual Test Credits
 </p>
 </div>
 </section>
 
 <section id="users" class="section">
 <h2>User Management</h2>
-<p class="sub">Sample user records</p>
+<p class="sub">Registered user records</p>
 <div class="panel">
+<input id="searchUser" placeholder="Search UID or Email..." oninput="renderUsers()">
+<div class="table-wrap">
 <table>
-<tr><th>User ID</th><th>Email</th><th>Status</th></tr>
-<tr><td>1001</td><td>user1@example.com</td><td class="status">Active</td></tr>
-<tr><td>1002</td><td>user2@example.com</td><td class="status">Active</td></tr>
-<tr><td>1003</td><td>user3@example.com</td><td class="status">Active</td></tr>
+<thead><tr><th>User UID</th><th>Email</th><th>Status</th><th>Balance</th></tr></thead>
+<tbody id="userRows"></tbody>
 </table>
+</div>
 </div>
 </section>
 
 <section id="orders" class="section">
-<h2>Orders</h2>
-<p class="sub">Sample exchange activity</p>
+<h2>Demo Deposit Requests</h2>
+<p class="sub">Approve or reject pending demo requests</p>
 <div class="panel">
+<div class="table-wrap">
 <table>
-<tr><th>Order ID</th><th>Pair</th><th>Type</th><th>Status</th></tr>
-<tr><td>DEMO101</td><td>INR/USDT</td><td>Buy</td><td class="demo">Sample</td></tr>
-<tr><td>DEMO102</td><td>INR/USDT</td><td>Sell</td><td class="demo">Sample</td></tr>
-<tr><td>DEMO103</td><td>INR/USDT</td><td>Buy</td><td class="demo">Sample</td></tr>
+<thead>
+<tr><th>Request ID</th><th>User UID</th><th>Amount</th><th>Status</th><th>Action</th></tr>
+</thead>
+<tbody id="depositRows"></tbody>
 </table>
+</div>
 </div>
 </section>
 
 <section id="activity" class="section">
 <h2>Recent Activity</h2>
-<p class="sub"> platform activity</p>
+<p class="sub">Recent dashboard events</p>
 <div class="panel">
-<p style="color:#b9c7d9;line-height:2.5;font-size:14px">
-• Admin dashboard initialized<br>
-• user records loaded<br>
-• Sample orders displayed<br>
-• Coinexch interface ready
-</p>
+<div id="activityRows" style="line-height:2.5;color:#b9c7d9">
+Dashboard initialized.
+</div>
 </div>
 </section>
+
+<section id="balance" class="section">
+<h2>Test Balance Management</h2>
+<p class="sub">View demo balance information</p>
+<div class="panel">
+<label>User UID</label>
+<input id="balanceUid" placeholder="Enter User UID">
+<label>Amount</label>
+<input id="balanceAmount" type="number" min="1" placeholder="Enter test credits">
+<button class="btn disabled" disabled>Balance Add / Deduct</button>
+<p class="notice">Balance modification is disabled until secure server-side authorization and transaction processing are configured.</p>
+</div>
+</section>
+
+<section id="transactions" class="section">
+<h2>Transaction History</h2>
+<p class="sub">Demo wallet history</p>
+<div class="panel">
+<div class="table-wrap">
+<table>
+<thead><tr><th>ID</th><th>User UID</th><th>Type</th><th>Amount</th><th>Status</th></tr></thead>
+<tbody id="transactionRows"></tbody>
+</table>
+</div>
+</div>
+</section>
+
+</div>
+
+<footer>Coinexch Admin Panel © 2026</footer>
 
 </main>
 </div>
 
 <script>
 function openPage(id,button){
-document.querySelectorAll('.section').forEach(
-s=>s.classList.remove('active')
-);
+document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
 document.getElementById(id).classList.add('active');
-
-document.querySelectorAll('.sidebar button').forEach(
-b=>b.classList.remove('active')
-);
-button.classList.add('active');
+document.querySelectorAll('.sidebar button').forEach(b=>b.classList.remove('active'));
+if(button)button.classList.add('active');
 }
 </script>
 
+<script type="module">
+
+import {initializeApp}
+from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+
+import {
+getAuth,onAuthStateChanged,signOut
+} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+
+import {
+getDatabase,ref,get,runTransaction
+} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-database.js";
+
+const firebaseConfig={
+apiKey:"PASTE_YOUR_FIREBASE_API_KEY",
+authDomain:"YOUR_PROJECT.firebaseapp.com",
+databaseURL:"YOUR_DATABASE_URL",
+projectId:"YOUR_PROJECT_ID",
+storageBucket:"YOUR_PROJECT.firebasestorage.app",
+messagingSenderId:"YOUR_SENDER_ID",
+appId:"YOUR_APP_ID"
+};
+
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getDatabase(app);
+
+let users={};
+let deposits={};
+let history={};
+
+const $=id=>document.getElementById(id);
+
+function esc(value){
+return String(value??"").replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[c]));
+}
+
+async function read(path){
+const snap=await get(ref(db,path));
+return snap.val()||{};
+}
+
+onAuthStateChanged(auth,async user=>{
+if(!user){
+location.replace("admin-login.html");
+return;
+}
+
+try{
+const admin=await get(ref(db,"adminUids/"+user.uid));
+
+if(admin.val()!==true){
+alert("Admin access denied");
+await signOut(auth);
+location.replace("admin-login.html");
+return;
+}
+
+$("loading").style.display="none";
+$("dashboard").style.display="block";
+
+await loadDashboard();
+
+}catch(error){
+$("loading").innerText="Firebase Error: "+error.message;
+}
+});
+
+async function loadDashboard(){
+
+try{
+
+[users,deposits,history]=await Promise.all([
+read("users"),
+read("demoDepositRequests"),
+read("pointsHistory")
+]);
+
+$("totalUsers").innerText=Object.keys(users).length;
+
+$("activeUsers").innerText=
+Object.values(users).filter(u=>
+u&&(u.status==="active"||u.active===true||u.isActive===true)
+).length;
+
+$("totalDeposits").innerText=Object.keys(deposits).length;
+
+$("pendingDeposits").innerText=
+Object.values(deposits).filter(r=>
+String(r?.status||"pending").toLowerCase()==="pending"
+).length;
+
+renderUsers();
+renderDeposits();
+renderTransactions();
+
+}catch(error){
+alert("Dashboard loading error: "+error.message);
+}
+}
+
+function renderUsers(){
+
+const q=$("searchUser").value.toLowerCase();
+
+$("userRows").innerHTML=
+Object.entries(users).filter(([uid,u])=>
+uid.toLowerCase().includes(q)||
+String(u?.email||"").toLowerCase().includes(q)
+).map(([uid,u])=>`
+<tr>
+<td>${esc(uid)}</td>
+<td>${esc(u?.email||"-")}</td>
+<td>${esc(u?.status||"Registered")}</td>
+<td>${esc(u?.balance??u?.points??0)}</td>
+</tr>
+`).join("")||'<tr><td colspan="4">No users found</td></tr>';
+}
+
+function renderDeposits(){
+
+$("depositRows").innerHTML=
+Object.entries(deposits).map(([id,r])=>{
+
+const status=String(r?.status||"pending").toLowerCase();
+
+return `
+<tr>
+<td>${esc(id)}</td>
+<td>${esc(r?.uid||r?.userId||"-")}</td>
+<td>${esc(r?.amount??0)}</td>
+<td>${esc(status)}</td>
+<td>
+${status==="pending"?`
+<div class="actions">
+<button class="btn approve" onclick="updateDeposit('${esc(id)}','approved')">Approve</button>
+<button class="btn reject" onclick="updateDeposit('${esc(id)}','rejected')">Reject</button>
+</div>`:"Completed"}
+</td>
+</tr>
+`;
+
+}).join("")||'<tr><td colspan="5">No deposit requests</td></tr>';
+}
+
+function renderTransactions(){
+
+let rows=[];
+
+Object.entries(history).forEach(([uid,items])=>{
+if(items&&typeof items==="object"){
+Object.entries(items).forEach(([id,t])=>{
+rows.push(`
+<tr>
+<td>${esc(id)}</td>
+<td>${esc(uid)}</td>
+<td>${esc(t?.type||"-")}</td>
+<td>${esc(t?.amount??0)}</td>
+<td>${esc(t?.status||"-")}</td>
+</tr>`);
+});
+}
+});
+
+$("transactionRows").innerHTML=
+rows.join("")||'<tr><td colspan="5">No transactions found</td></tr>';
+}
+
+function addActivity(message){
+const div=document.createElement("div");
+div.textContent="• "+message;
+$("activityRows").prepend(div);
+}
+
+window.updateDeposit=async function(id,status){
+
+if(!["approved","rejected"].includes(status))return;
+
+const request=deposits[id];
+
+if(!request)return;
+
+if(!confirm("Confirm "+status+" for this demo request?"))return;
+
+try{
+
+const requestRef=ref(db,"demoDepositRequests/"+id);
+
+const result=await runTransaction(requestRef,current=>{
+
+if(!current)return;
+
+if(String(current.status||"pending").toLowerCase()!=="pending"){
+return;
+}
+
+return {
+...current,
+status:status,
+reviewedAt:Date.now(),
+reviewedBy:auth.currentUser.uid
+};
+
+});
+
+if(!result.committed){
+alert("Request already processed or not found.");
+await loadDashboard();
+return;
+}
+
+addActivity("Demo deposit request "+status+": "+id);
+
+await loadDashboard();
+
+alert("Demo request "+status+" successfully.");
+
+}catch(error){
+alert("Request error: "+error.message);
+}
+
+};
+
+window.logout=async function(){
+
+if(!confirm("Are you sure you want to logout?"))return;
+
+try{
+await signOut(auth);
+location.replace("admin-login.html");
+}catch(error){
+alert(error.message);
+}
+
+};
+
+</script>
 </body>
 </html>
