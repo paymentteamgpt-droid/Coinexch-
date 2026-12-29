@@ -1,160 +1,139 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Coinexch - User Dashboard</title>
+<title>Coinexch User Dashboard</title>
 
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-
 body{
- font-family:Arial,sans-serif;
- background:#080F1E;
- color:white;
- min-height:100vh;
+  font-family:Arial,sans-serif;
+  background:#080F1E;
+  color:white;
 }
-
 header{
- height:70px;
- background:#111D32;
- border-bottom:1px solid #34435A;
- display:flex;
- justify-content:space-between;
- align-items:center;
- padding:0 20px;
+  background:#101D32;
+  padding:18px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid #293852;
 }
-
-.logo{color:#E5BE65;font-size:24px;font-weight:bold}
-
-.profile{
- width:40px;height:40px;
- border-radius:50%;
- background:#D5B45E;
- color:#101827;
- display:flex;
- align-items:center;
- justify-content:center;
- font-weight:bold;
- cursor:pointer;
+.logo{font-size:23px;font-weight:bold;color:#F5C542}
+.profile-btn{
+  background:#263D5A;
+  color:#F5C542;
+  border:0;
+  padding:11px 15px;
+  border-radius:9px;
+  cursor:pointer;
 }
-
-.container{max-width:950px;margin:auto;padding:22px 16px}
-
-.welcome{margin-bottom:22px}
-.welcome h2{font-size:22px;margin-bottom:7px}
-.welcome p{color:#9AA8BD;font-size:13px}
-
+.container{max-width:900px;margin:auto;padding:18px}
+.welcome{margin:12px 0 20px}
+.welcome h2{font-size:23px;margin-bottom:7px}
+.muted{color:#9EACC0;font-size:13px}
 .balance-card{
- background:linear-gradient(135deg,#182C48,#263A54);
- border:1px solid #B18C43;
- border-radius:15px;
- padding:25px;
- margin-bottom:25px;
+  background:linear-gradient(135deg,#172C48,#263D5A);
+  border:1px solid #52647B;
+  border-radius:17px;
+  padding:22px;
+  margin-bottom:20px;
 }
-
-.balance-card p{color:#C5CBD5;font-size:13px}
-.balance-card h1{color:#F0D27D;font-size:34px;margin:12px 0}
-.balance-card small{color:#AAB5C8}
-
-.section-title{
- font-size:17px;
- margin-bottom:15px;
- color:#E5BE65;
+.balance-card small{color:#B7C5D8}
+.balance{
+  color:#F5C542;
+  font-size:34px;
+  font-weight:bold;
+  margin:12px 0;
 }
-
-.action-grid{
- display:grid;
- grid-template-columns:repeat(2,1fr);
- gap:15px;
- margin-bottom:28px;
+.demo-tag{
+  display:inline-block;
+  color:#F5C542;
+  background:#3B321B;
+  padding:5px 10px;
+  border-radius:20px;
+  font-size:11px;
 }
-
-.action{
- background:#111D32;
- border:1px solid #34435A;
- border-radius:13px;
- min-height:135px;
- display:flex;
- flex-direction:column;
- justify-content:center;
- align-items:center;
- gap:12px;
- text-decoration:none;
- color:white;
- transition:.2s;
+.grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:13px;
+  margin:18px 0;
 }
-
-.action:active{transform:scale(.97)}
-.action .icon{font-size:35px}
-.action h3{font-size:14px;letter-spacing:1px}
-.action.deposit .icon{color:#42D6A0}
-.action.withdraw .icon{color:#E5BE65}
-.action.history .icon,.action.support .icon{color:#79B7F5}
-
-.profile-card,.methods-card{
- background:#111D32;
- border:1px solid #34435A;
- padding:18px;
- border-radius:13px;
- margin-bottom:25px;
+.menu{
+  background:#14243A;
+  border:1px solid #293C58;
+  padding:20px 12px;
+  border-radius:13px;
+  text-align:center;
+  cursor:pointer;
+  color:white;
+  font-size:14px;
+  width:100%;
 }
-
-.profile-card p{
- color:#AAB5C8;
- font-size:13px;
- margin-top:10px;
+.menu .ico{font-size:26px;margin-bottom:9px}
+.menu:active{background:#263D5B}
+.section{
+  background:#14243A;
+  border:1px solid #293C58;
+  border-radius:14px;
+  padding:18px;
+  margin-top:17px;
+  display:none;
 }
-
-.profile-card span{color:#E5BE65}
-
-.demo-method{
- background:#172840;
- border:1px solid #34455e;
- padding:15px;
- border-radius:10px;
- margin:12px 0;
+.section.active{display:block}
+.section h3{color:#F5C542;margin-bottom:15px}
+.info{
+  background:#20344F;
+  padding:14px;
+  border-radius:10px;
+  margin-top:10px;
+  line-height:1.8;
+  font-size:14px;
+  overflow-wrap:anywhere;
 }
-
-.demo-method h4{color:#E5BE65;margin-bottom:8px}
-
-.demo-method p{
- color:#B7C4D8;
- font-size:13px;
- white-space:pre-wrap;
- overflow-wrap:anywhere;
- margin-top:10px;
- line-height:1.5;
-}
-
-.active-label{color:#42D6A0;font-size:12px}
-
-.empty{color:#AAB5C8;font-size:13px;padding:12px 0}
-
-.error{color:#FF9999;font-size:13px;padding:12px 0;overflow-wrap:anywhere}
-
 .logout{
- width:100%;
- padding:14px;
- background:#321E28;
- color:#F08B8B;
- border:1px solid #62323C;
- border-radius:9px;
- font-weight:bold;
- cursor:pointer;
- margin-top:10px;
+  background:#A52E3C;
+  color:white;
+  width:100%;
+  padding:13px;
+  border:0;
+  border-radius:10px;
+  margin-top:15px;
+  cursor:pointer;
 }
-
+.notice{
+  color:#F5C542;
+  font-size:12px;
+  line-height:1.6;
+  margin-top:12px;
+}
+.bottom{
+  display:flex;
+  justify-content:space-around;
+  background:#101D32;
+  border-top:1px solid #293852;
+  padding:15px 4px;
+  position:sticky;
+  bottom:0;
+}
+.bottom button{
+  background:none;
+  border:0;
+  color:#B8C5D8;
+  font-size:12px;
+  cursor:pointer;
+}
+.bottom span{display:block;font-size:19px;margin-bottom:5px}
 footer{
- text-align:center;
- padding:22px;
- color:#718096;
- font-size:11px;
+  text-align:center;
+  padding:22px;
+  color:#73839B;
+  font-size:12px;
 }
-
-@media(max-width:400px){
- .balance-card h1{font-size:29px}
+@media(min-width:650px){
+  .grid{grid-template-columns:repeat(3,1fr)}
 }
 </style>
 </head>
@@ -162,217 +141,301 @@ footer{
 <body>
 
 <header>
- <div class="logo">COINEXCH</div>
- <div class="profile" id="profileIcon" onclick="showProfile()">U</div>
+  <div class="logo">COINEXCH</div>
+  <button class="profile-btn"
+    onclick="showSection('profile')">👤 Profile</button>
 </header>
 
 <div class="container">
 
- <div class="welcome">
-  <h2 id="welcomeText">Welcome, User!</h2>
-  <p>Your Coinexch dashboard</p>
- </div>
+<div class="welcome">
+  <h2>Welcome, <span id="userName">User</span></h2>
+  <p class="muted">Welcome to your personal dashboard.</p>
+</div>
 
- <div class="balance-card">
-  <p>AVAILABLE BALANCE</p>
-  <h1>₹ 0.00</h1>
-  <small>Demo account balance</small>
- </div>
+<!-- WALLET -->
+<div class="balance-card">
+  <small>MY DEMO WALLET BALANCE</small>
+  <div class="balance">₹ <span id="balance">0.00</span></div>
+  <span class="demo-tag">DEMO ACCOUNT</span>
+  <p class="notice">Demo balance only. No real-money transactions.</p>
+</div>
 
- <h3 class="section-title">Account Services</h3>
+<!-- MAIN MENU -->
+<div class="grid">
 
- <div class="action-grid">
+  <button class="menu" onclick="openPage('deposit.html')">
+    <div class="ico">💳</div>
+    Deposit
+    <div class="muted">USDT Demo</div>
+  </button>
 
-  <a href="deposit.html" class="action deposit">
-   <div class="icon">↓</div>
-   <h3>DEPOSIT</h3>
-  </a>
+  <button class="menu" onclick="openPage('withdrawal.html')">
+    <div class="ico">🏦</div>
+    Withdrawal
+    <div class="muted">INR Demo</div>
+  </button>
 
-  <a href="withdrawal.html" class="action withdraw">
-   <div class="icon">↑</div>
-   <h3>WITHDRAWAL</h3>
-  </a>
+  <button class="menu" onclick="showSection('history')">
+    <div class="ico">📊</div>
+    Transaction History
+  </button>
 
-  <a href="history.html" class="action history">
-   <div class="icon">▤</div>
-   <h3>HISTORY</h3>
-  </a>
+  <button class="menu" onclick="showSection('profile')">
+    <div class="ico">👤</div>
+    My Profile
+  </button>
 
-  <a href="support.html" class="action support">
-   <div class="icon">◉</div>
-   <h3>SUPPORT</h3>
-  </a>
+  <button class="menu" onclick="showSection('support')">
+    <div class="ico">🎧</div>
+    Support Team
+  </button>
 
- </div>
-
- <h3 class="section-title">Available Deposit Methods</h3>
-
- <div class="methods-card">
-  <p style="color:#AAB5C8;font-size:12px;margin-bottom:12px">
-   Methods published by administrator
-  </p>
-  <div id="depositList" class="empty">
-   Checking login...
-  </div>
- </div>
-
- <h3 class="section-title">Available Withdrawal Methods</h3>
-
- <div class="methods-card">
-  <p style="color:#AAB5C8;font-size:12px;margin-bottom:12px">
-   Methods published by administrator
-  </p>
-  <div id="withdrawalList" class="empty">
-   Checking login...
-  </div>
- </div>
-
- <h3 class="section-title">My Account</h3>
-
- <div class="profile-card">
-  <h3>Profile Information</h3>
-  <p>Name: <span id="profileName">User</span></p>
-  <p>Account Status: <span>Demo</span></p>
-  <p>Account Type: <span>Demo Account</span></p>
-  <p>Email: <span id="profileEmail">Loading...</span></p>
- </div>
-
- <button class="logout" onclick="logout()">
-  LOGOUT
- </button>
+  <button class="menu" onclick="showSection('settings')">
+    <div class="ico">⚙️</div>
+    Settings
+  </button>
 
 </div>
 
-<footer>
- © 2019 Coinexch. All Rights Reserved.
-</footer>
+<!-- HISTORY -->
+<div class="section" id="history">
+  <h3>Transaction History</h3>
+  <div id="historyList" class="muted">
+    No demo transactions found.
+  </div>
+</div>
 
-<script>
-function showProfile(){
- alert("Demo user profile");
-}
-</script>
+<!-- PROFILE -->
+<div class="section" id="profile">
+  <h3>My Profile</h3>
+  <div class="info">
+    <p><b>Name:</b> <span id="profileName">Loading...</span></p>
+    <p><b>Email:</b> <span id="profileEmail">Loading...</span></p>
+    <p><b>User ID:</b> <span id="profileUID">Loading...</span></p>
+    <p><b>Email Verified:</b> <span id="verified">Loading...</span></p>
+  </div>
+  <button class="logout" onclick="logoutUser()">Logout</button>
+</div>
+
+<!-- SUPPORT -->
+<div class="section" id="support">
+  <h3>Support Team</h3>
+  <div class="info">
+    Welcome to Coinexch Support.
+    <p class="muted">Contact the administrator for account assistance.</p>
+  </div>
+</div>
+
+<!-- SETTINGS -->
+<div class="section" id="settings">
+  <h3>Settings</h3>
+  <div class="info">
+    <p>Account Security</p>
+    <p>Email Verification</p>
+    <p>Account Information</p>
+  </div>
+  <button class="logout" onclick="logoutUser()">Logout</button>
+</div>
+
+</div>
+
+<!-- BOTTOM NAVIGATION -->
+<div class="bottom">
+  <button onclick="showSection('home')">
+    <span>🏠</span>Home
+  </button>
+
+  <button onclick="openPage('deposit.html')">
+    <span>💳</span>Deposit
+  </button>
+
+  <button onclick="showSection('history')">
+    <span>📊</span>History
+  </button>
+
+  <button onclick="showSection('profile')">
+    <span>👤</span>Profile
+  </button>
+</div>
+
+<footer>
+  COINEXCH © 2026<br>
+  Demo Dashboard
+</footer>
 
 <script type="module">
 
-import {initializeApp}
+import { initializeApp }
 from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
 
 import {
- getAuth,
- onAuthStateChanged,
- signOut
+  getAuth,
+  onAuthStateChanged,
+  signOut
 } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
 
 import {
- getDatabase,
- ref,
- onValue
+  getDatabase,
+  ref,
+  get
 } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
 
-const firebaseConfig={
- apiKey:"AIzaSyApnOIYQLSLSLYmKGaZ2hjfd7y892cfHfs",
- authDomain:"coinexch.firebaseapp.com",
- databaseURL:"https://coinexch-default-rtdb.asia-southeast1.firebasedatabase.app",
- projectId:"coinexch",
- storageBucket:"coinexch.firebasestorage.app",
- messagingSenderId:"214577857064",
- appId:"1:214577857064:web:98ed4c24d9cc282a446b1d",
- measurementId:"G-ML4ME9V623"
+// Keep the same Firebase configuration as your working login page.
+const firebaseConfig = {
+  apiKey: "AIzaSyApnOIYQLSLSLYmKGaZ2hjfd7y892cfHfs",
+  authDomain: "coinexch.firebaseapp.com",
+  databaseURL: "https://coinexch-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "coinexch",
+  storageBucket: "coinexch.firebasestorage.app",
+  messagingSenderId: "214577857064",
+  appId: "1:214577857064:web:98ed4c24d9cc282a446b1d",
+  measurementId: "G-ML4ME9V623"
 };
 
-const app=initializeApp(firebaseConfig);
-const auth=getAuth(app);
-const db=getDatabase(app);
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getDatabase(app);
 
-let started=false;
+let currentUID = null;
 
-function escapeHTML(value){
- return String(value).replace(/[&<>"']/g,c=>({
-  "&":"&amp;",
-  "<":"&lt;",
-  ">":"&gt;",
-  '"':"&quot;",
-  "'":"&#39;"
- })[c]);
+// OPEN OLD HTML PAGES
+window.openPage = function(page){
+  window.location.href = page;
+};
+
+// SECTION NAVIGATION
+window.showSection = function(name){
+
+  document.querySelectorAll(".section").forEach(section=>{
+    section.classList.remove("active");
+  });
+
+  if(name === "home") return;
+
+  const section = document.getElementById(name);
+
+  if(section){
+    section.classList.add("active");
+    section.scrollIntoView({behavior:"smooth",block:"start"});
+  }
+};
+
+function setText(id,value){
+  document.getElementById(id).textContent =
+    value ?? "Not available";
 }
 
-function loadMethods(path,elementId,type){
+// AUTHENTICATION
+onAuthStateChanged(auth,async user=>{
 
- const target=document.getElementById(elementId);
-
- onValue(ref(db,path),(snapshot)=>{
-
-  const methods=snapshot.val()||{};
-
-  const activeMethods=Object.values(methods).filter(
-   item=>item && item.status==="active"
-  );
-
-  if(activeMethods.length===0){
-   target.innerHTML=
-   '<p class="empty">No active demo '+type+' methods available.</p>';
-   return;
+  if(!user){
+    window.location.replace("login.html");
+    return;
   }
 
-  target.innerHTML=activeMethods.map(item=>`
-   <div class="demo-method">
-    <h4>${escapeHTML(item.name||"Demo Method")}</h4>
-    <span class="active-label">● Active Demo Option</span>
-    <p>${escapeHTML(item.instructions||"")}</p>
-   </div>
-  `).join("");
+  currentUID = user.uid;
 
- },(error)=>{
+  setText("profileEmail",user.email);
+  setText("profileUID",user.uid);
+  setText("verified",user.emailVerified ? "Yes" : "No");
 
-  console.error(type+" Firebase error:",error);
+  try{
 
-  target.innerHTML=
-  '<p class="error">Unable to load '+type+
-  ' methods: '+escapeHTML(error.message)+'</p>';
+    const snapshot = await get(
+      ref(db,"users/"+user.uid)
+    );
 
- });
+    if(snapshot.exists()){
 
-}
+      const data = snapshot.val();
 
-onAuthStateChanged(auth,(user)=>{
+      const name =
+        data.name ||
+        data.fullName ||
+        data.username ||
+        "User";
 
- if(!user){
-  window.location.replace("user.html");
-  return;
- }
+      setText("userName",name);
+      setText("profileName",name);
 
- document.getElementById("profileEmail").textContent=
- user.email||"Not available";
+      const walletBalance =
+        data.wallet?.balance ??
+        data.balance ??
+        0;
 
- document.getElementById("welcomeText").textContent=
- "Welcome, "+(user.displayName||"User")+"!";
+      setText("balance",Number(walletBalance).toFixed(2));
 
- if(started)return;
- started=true;
+    }else{
 
- loadMethods(
-  "demoDepositMethods",
-  "depositList",
-  "deposit"
- );
+      setText("userName","User");
+      setText("profileName","User");
+      setText("balance","0.00");
 
- loadMethods(
-  "demoWithdrawalMethods",
-  "withdrawalList",
-  "withdrawal"
- );
+    }
 
+  }catch(error){
+    console.error("Profile error:",error);
+  }
+
+  loadHistory();
 });
 
-window.logout=async function(){
+// DEMO TRANSACTION HISTORY
+async function loadHistory(){
 
- try{
-  await signOut(auth);
-  window.location.replace("user.html");
- }catch(error){
-  alert("Logout error: "+error.message);
- }
+  const container =
+    document.getElementById("historyList");
+
+  try{
+
+    const snapshot = await get(
+      ref(db,"demoTransactions/"+currentUID)
+    );
+
+    container.innerHTML = "";
+
+    if(!snapshot.exists()){
+      container.textContent = "No demo transactions found.";
+      return;
+    }
+
+    Object.values(snapshot.val()).reverse().forEach(item=>{
+
+      const card = document.createElement("div");
+      card.className = "info";
+
+      const title = document.createElement("b");
+      title.textContent = item.type || "Demo Transaction";
+
+      const details = document.createElement("p");
+      details.textContent =
+        "Amount: " + Number(item.amount || 0).toFixed(2) +
+        " | Status: " + (item.status || "Unknown");
+
+      card.append(title,details);
+      container.appendChild(card);
+
+    });
+
+  }catch(error){
+
+    console.error(error);
+    container.textContent = "Unable to load demo history.";
+
+  }
+}
+
+// LOGOUT
+window.logoutUser = async function(){
+
+  try{
+    await signOut(auth);
+    window.location.replace("login.html");
+
+  }catch(error){
+    alert("Logout failed: "+error.message);
+  }
 
 };
 
