@@ -1,363 +1,380 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Coinexch - Demo Deposit Requests</title>
-
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Coinexch Admin Panel</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{
-  font-family:Arial,sans-serif;
-  background:#080f1e;
-  color:#fff;
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#091323;color:#fff}
+header{height:65px;background:#14243a;display:flex;align-items:center;justify-content:space-between;padding:0 18px;border-bottom:1px solid #293c55;position:sticky;top:0;z-index:10}
+.logo{font-size:23px;font-weight:bold;color:#e9bd55}
+.logo span{color:white}
+button{cursor:pointer;border:0;border-radius:7px;padding:10px 14px;font-weight:bold}
+.menu{background:#293c55;color:white;font-size:20px}
+.layout{display:flex;min-height:calc(100vh - 65px)}
+aside{width:235px;background:#14243a;padding:18px 12px;border-right:1px solid #293c55;flex-shrink:0}
+aside h4{font-size:11px;color:#8293a9;margin:17px 10px 10px}
+aside button{width:100%;text-align:left;background:transparent;color:#d5deea;margin-bottom:4px;padding:13px 11px;font-size:13px}
+aside button:hover,aside button.active{background:#293c55;color:#f0c45c}
+main{padding:22px;flex:1;min-width:0}
+h2{font-size:23px;margin-bottom:8px}
+.sub{color:#94a5bb;font-size:13px;margin-bottom:22px}
+.banner{padding:13px;background:#29344a;border:1px solid #b68c3d;color:#f0ce7d;border-radius:8px;font-size:12px;margin-bottom:20px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.stat,.panel,.tile{background:#14243a;border:1px solid #293c55;border-radius:11px;padding:17px}
+.stat p{font-size:12px;color:#9aaac0}
+.stat h3{font-size:25px;color:#f0c45c;margin-top:10px}
+.stat .ico{font-size:23px;margin-bottom:12px}
+.section{margin:25px 0 13px;font-size:17px}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.tile{cursor:pointer;text-align:left;color:white}
+.tile:hover{border-color:#e9bd55}
+.tile b{display:block;margin:10px 0 6px;font-size:14px}
+.tile span{font-size:12px;color:#9aabc0}
+.tile i{font-style:normal;font-size:25px}
+.page{display:none}
+.page.active{display:block}
+.panel{margin-top:15px}
+.panel h3{font-size:16px;margin-bottom:15px}
+input,select{width:100%;padding:12px;background:#091323;border:1px solid #334761;border-radius:7px;color:white;margin:7px 0 12px}
+label{font-size:12px;color:#b7c4d5}
+.primary{background:#d9ae4c;color:#172033}
+.secondary{background:#344963;color:white}
+.danger{background:#823d48;color:white}
+.success{background:#24694c;color:white}
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:480px;font-size:12px}
+td,th{text-align:left;padding:12px 9px;border-bottom:1px solid #293c55}
+th{color:#e9bd55}
+small{color:#a4b2c5}
+.notice{color:#e8c77d;font-size:12px;margin:10px 0}
+.actions{display:flex;gap:6px;flex-wrap:wrap}
+.actions button{font-size:11px;padding:8px}
+footer{text-align:center;padding:25px;color:#718096;font-size:11px}
+@media(max-width:850px){
+.stats{grid-template-columns:repeat(2,1fr)}
+.tiles{grid-template-columns:repeat(2,1fr)}
 }
-header{
-  background:#101d32;
-  padding:18px;
-  border-bottom:1px solid #263957;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-}
-.logo{color:#f4c542;font-size:21px;font-weight:bold}
-.container{padding:18px;max-width:1100px;margin:auto}
-h2{margin-bottom:8px}
-.subtitle{color:#9aabc4;font-size:13px;margin-bottom:18px}
-.notice{
-  background:#17263e;
-  border:1px solid #334867;
-  padding:13px;
-  border-radius:10px;
-  color:#f4c542;
-  font-size:13px;
-  margin-bottom:18px;
-}
-.controls{
-  display:flex;
-  gap:10px;
-  margin-bottom:16px;
-  flex-wrap:wrap;
-}
-input,select{
-  background:#101d32;
-  border:1px solid #344966;
-  color:white;
-  padding:12px;
-  border-radius:8px;
-  outline:none;
-  flex:1;
-  min-width:150px;
-}
-button{
-  background:#f4c542;
-  color:#111;
-  border:0;
-  padding:12px 17px;
-  border-radius:8px;
-  font-weight:bold;
-  cursor:pointer;
-}
-.card{
-  background:#101d32;
-  border:1px solid #293e5e;
-  border-radius:12px;
-  padding:16px;
-  margin-bottom:14px;
-}
-.card-top{
-  display:flex;
-  justify-content:space-between;
-  gap:10px;
-  flex-wrap:wrap;
-  margin-bottom:12px;
-}
-.status{
-  background:#59491d;
-  color:#ffe18a;
-  padding:6px 10px;
-  border-radius:20px;
-  font-size:12px;
-  height:max-content;
-}
-.details{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
-  gap:12px;
-}
-.detail{
-  background:#0b1528;
-  padding:11px;
-  border-radius:8px;
-  overflow-wrap:anywhere;
-}
-.detail small{
-  display:block;
-  color:#91a3bd;
-  margin-bottom:6px;
-}
-.detail strong{font-size:14px}
-.proof{
-  display:inline-block;
-  margin-top:12px;
-  color:#f4c542;
-}
-.proof img{
-  display:block;
-  max-width:220px;
-  max-height:220px;
-  object-fit:contain;
-  margin-top:8px;
-  border-radius:8px;
-}
-.empty,.loading,.error{
-  text-align:center;
-  padding:30px;
-  color:#a9b8ce;
-}
-.error{color:#ff9999}
-.back{
-  color:#f4c542;
-  text-decoration:none;
-  font-size:13px;
+@media(max-width:650px){
+aside{position:fixed;top:65px;bottom:0;left:-245px;z-index:9;transition:.2s;overflow:auto}
+aside.show{left:0}
+main{padding:14px}
+.tiles{gap:9px}
+.tile{padding:13px}
+.stat{padding:13px}
+.stat h3{font-size:21px}
 }
 </style>
 </head>
-
 <body>
 
 <header>
-  <div class="logo">COINEXCH ADMIN</div>
-  <a class="back" href="admin-dashboard.html">← Dashboard</a>
+<div class="logo">COIN<span>EXCH</span></div>
+<button class="menu" onclick="toggleMenu()">☰</button>
 </header>
 
-<div class="container">
+<div class="layout">
+<aside id="sidebar">
+<h4>MAIN MENU</h4>
+<button class="active" onclick="showPage('home',this)">🏠 Dashboard</button>
+<button onclick="showPage('users',this)">👥 Manage Users</button>
 
-  <h2>Demo Deposit Requests</h2>
-  <p class="subtitle">View submitted demo records</p>
+<h4>DEMO WALLET</h4>
+<button onclick="showPage('deposits',this)">📥 Deposit Requests</button>
+<button onclick="showPage('withdrawals',this)">📤 Withdrawal Requests</button>
+<button onclick="showPage('methods',this)">💳 Deposit Methods</button>
+<button onclick="showPage('transactions',this)">📋 Transactions</button>
+<button onclick="showPage('credits',this)">💰 Test Credits</button>
 
-  <div class="notice">
-    Demo mode only — these records do not represent real payments
-    or authorize any balance changes.
-  </div>
+<h4>COMMUNICATION</h4>
+<button onclick="showPage('support',this)">🎧 Support Team</button>
 
-  <div class="controls">
-    <input id="searchInput" type="text"
-      placeholder="Search email or UID...">
+<h4>ACCOUNT</h4>
+<button onclick="logout()" class="danger">🚪 Logout</button>
+</aside>
 
-    <select id="statusFilter">
-      <option value="all">All Status</option>
-      <option value="pending">Pending</option>
-      <option value="approved">Approved (Demo)</option>
-      <option value="rejected">Rejected (Demo)</option>
-    </select>
+<main>
 
-    <button id="refreshBtn">Refresh</button>
-  </div>
+<div id="loading">Checking admin access...</div>
 
-  <div id="requestList">
-    <div class="loading">Loading demo records...</div>
-  </div>
+<div id="app" style="display:none">
 
+<section class="page active" id="home">
+<h2>Admin Dashboard</h2>
+<p class="sub">Coinexch Administration Panel</p>
+
+<div class="banner">DEMO MODE – Virtual test credits only. No real-money transactions.</div>
+
+<div class="stats">
+<div class="stat"><div class="ico">👥</div><p>Total Users</p><h3 id="total">0</h3></div>
+<div class="stat"><div class="ico">🟢</div><p>Active Users</p><h3 id="active">0</h3></div>
+<div class="stat"><div class="ico">📥</div><p>Deposit Requests</p><h3 id="depositTotal">0</h3></div>
+<div class="stat"><div class="ico">📤</div><p>Withdrawal Requests</p><h3 id="withdrawTotal">0</h3></div>
 </div>
 
-<script type="module">
-import { initializeApp }
-from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+<h3 class="section">Management</h3>
+<div class="tiles">
+<button class="tile" onclick="showPage('users')"><i>👥</i><b>Manage Users</b><span>View registered users</span></button>
+<button class="tile" onclick="showPage('deposits')"><i>📥</i><b>Deposit Requests</b><span>Review demo requests</span></button>
+<button class="tile" onclick="showPage('withdrawals')"><i>📤</i><b>Withdrawal Requests</b><span>Review demo requests</span></button>
+<button class="tile" onclick="showPage('methods')"><i>💳</i><b>Deposit Methods</b><span>View demo methods</span></button>
+<button class="tile" onclick="showPage('credits')"><i>💰</i><b>Test Credits</b><span>Manage test balance</span></button>
+<button class="tile" onclick="showPage('transactions')"><i>📋</i><b>Transactions</b><span>View demo records</span></button>
+<button class="tile" onclick="showPage('support')"><i>🎧</i><b>Support Team</b><span>Support messages</span></button>
+</div>
+</section>
 
-import {
-  getAuth,
-  onAuthStateChanged
-} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+<section class="page" id="users">
+<h2>Manage Users</h2>
+<p class="sub">Registered user list</p>
+<div class="panel">
+<input id="userSearch" placeholder="Search by email or UID..." oninput="renderUsers()">
+<div class="tablewrap"><table>
+<thead><tr><th>UID</th><th>Email</th><th>Status</th><th>Balance</th></tr></thead>
+<tbody id="userRows"></tbody>
+</table></div>
+</div>
+</section>
 
-import {
-  getDatabase,
-  ref,
-  onValue
-} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+<section class="page" id="deposits">
+<h2>Demo Deposit Requests</h2>
+<p class="sub">Review virtual credit requests</p>
+<div class="panel">
+<div class="tablewrap"><table>
+<thead><tr><th>Request ID</th><th>User</th><th>Amount</th><th>Status</th><th>Action</th></tr></thead>
+<tbody id="depositRows"></tbody>
+</table></div>
+</div>
+</section>
 
-const firebaseConfig = {
-  apiKey: "AIzaSyApnOIYQLSLSLYmKGaZ2hjfd7y892cfHfs",
-  authDomain: "coinexch.firebaseapp.com",
-  databaseURL: "https://coinexch-default-rtdb.asia-southeast1.firebasedatabase.app",
-  projectId: "coinexch",
-  storageBucket: "coinexch.firebasestorage.app",
-  messagingSenderId: "214577857064",
-  appId: "1:214577857064:web:98ed4c24d9cc282a446b1d",
-  measurementId: "G-ML4ME9V623"
-};
+<section class="page" id="withdrawals">
+<h2>Demo Withdrawal Requests</h2>
+<p class="sub">View simulated withdrawal requests</p>
+<div class="panel">
+<div class="tablewrap"><table>
+<thead><tr><th>Request ID</th><th>User</th><th>Amount</th><th>Status</th></tr></thead>
+<tbody id="withdrawRows"></tbody>
+</table></div>
+</div>
+</section>
 
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getDatabase(app);
+<section class="page" id="methods">
+<h2>Demo Deposit Methods</h2>
+<p class="sub">Methods saved in Firebase</p>
+<div class="panel">
+<div class="tablewrap"><table>
+<thead><tr><th>Method ID</th><th>Method Details</th></tr></thead>
+<tbody id="methodRows"></tbody>
+</table></div>
+</div>
+</section>
 
-const requestList = document.getElementById("requestList");
-const searchInput = document.getElementById("searchInput");
-const statusFilter = document.getElementById("statusFilter");
-const refreshBtn = document.getElementById("refreshBtn");
+<section class="page" id="credits">
+<h2>Test Credits Management</h2>
+<p class="sub">Educational demo balance adjustment</p>
+<div class="panel">
+<label>User UID</label>
+<input id="creditUid" placeholder="Enter user UID">
+<label>Amount</label>
+<input id="creditAmount" type="number" min="1" placeholder="Enter test credits">
+<button class="primary" onclick="adjustCredits('add')">Add Test Credits</button>
+<button class="danger" onclick="adjustCredits('deduct')">Deduct Test Credits</button>
+<p class="notice">Only simulated test credits. This does not transfer or represent money.</p>
+</div>
+</section>
 
-let allRequests = [];
-let stopListening = null;
+<section class="page" id="transactions">
+<h2>Transaction History</h2>
+<p class="sub">Demo transaction records</p>
+<div class="panel">
+<div class="tablewrap"><table>
+<thead><tr><th>ID</th><th>User</th><th>Type</th><th>Amount</th><th>Status</th></tr></thead>
+<tbody id="transactionRows"></tbody>
+</table></div>
+</div>
+</section>
 
-function safeText(value) {
-  return String(value ?? "").replace(/[&<>"']/g, char => ({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#039;"
-  }[char]));
+<section class="page" id="support">
+<h2>Support Team</h2>
+<p class="sub">Support chat records</p>
+<div class="panel">
+<div class="tablewrap"><table>
+<thead><tr><th>User UID</th><th>Messages</th></tr></thead>
+<tbody id="supportRows"></tbody>
+</table></div>
+</div>
+</section>
+
+</div>
+<footer>Coinexch Admin Panel © 2026</footer>
+</main>
+</div>
+
+<script>
+function toggleMenu(){
+ document.getElementById('sidebar').classList.toggle('show');
 }
-
-function formatDate(timestamp) {
-  if (!timestamp) return "Not available";
-  const date = new Date(Number(timestamp));
-  return isNaN(date.getTime())
-    ? "Not available"
-    : date.toLocaleString();
+function showPage(id,btn){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.querySelectorAll('aside button').forEach(b=>b.classList.remove('active'));
+ if(btn)btn.classList.add('active');
+ document.getElementById('sidebar').classList.remove('show');
 }
-
-function renderRequests() {
-  const search = searchInput.value.trim().toLowerCase();
-  const status = statusFilter.value;
-
-  const filtered = allRequests.filter(item => {
-    const matchesSearch =
-      String(item.email || "").toLowerCase().includes(search) ||
-      String(item.uid || "").toLowerCase().includes(search);
-
-    const matchesStatus =
-      status === "all" ||
-      String(item.status || "").toLowerCase() === status;
-
-    return matchesSearch && matchesStatus;
-  });
-
-  if (!filtered.length) {
-    requestList.innerHTML =
-      '<div class="empty">No matching demo requests found.</div>';
-    return;
-  }
-
-  requestList.innerHTML = filtered.map(item => {
-    const amount = safeText(item.amount);
-    const email = safeText(item.email);
-    const uid = safeText(item.uid);
-    const method = safeText(item.methodName);
-    const reference = safeText(item.demoReferenceId);
-    const state = safeText(item.status || "pending");
-    const date = safeText(formatDate(item.createdAt));
-
-    const screenshot = item.screenshotURL
-      ? `<div class="proof">
-           Sample screenshot:
-           <br>
-           <a href="${safeText(item.screenshotURL)}"
-              target="_blank" rel="noopener noreferrer">
-             <img src="${safeText(item.screenshotURL)}"
-                  alt="Demo proof image">
-           </a>
-         </div>`
-      : "";
-
-    return `
-      <div class="card">
-        <div class="card-top">
-          <strong>Demo Request</strong>
-          <span class="status">${state}</span>
-        </div>
-
-        <div class="details">
-          <div class="detail">
-            <small>User Email</small>
-            <strong>${email}</strong>
-          </div>
-
-          <div class="detail">
-            <small>User UID</small>
-            <strong>${uid}</strong>
-          </div>
-
-          <div class="detail">
-            <small>Demo Method</small>
-            <strong>${method}</strong>
-          </div>
-
-          <div class="detail">
-            <small>Demo Amount</small>
-            <strong>${amount}</strong>
-          </div>
-
-          <div class="detail">
-            <small>Demo Reference ID</small>
-            <strong>${reference}</strong>
-          </div>
-
-          <div class="detail">
-            <small>Submitted At</small>
-            <strong>${date}</strong>
-          </div>
-        </div>
-
-        ${screenshot}
-      </div>
-    `;
-  }).join("");
-}
-
-function startListening() {
-  if (stopListening) stopListening();
-
-  requestList.innerHTML =
-    '<div class="loading">Loading demo records...</div>';
-
-  const requestsRef = ref(db, "demoDepositRequests");
-
-  stopListening = onValue(
-    requestsRef,
-    snapshot => {
-      allRequests = [];
-
-      if (snapshot.exists()) {
-        snapshot.forEach(child => {
-          allRequests.push({
-            id: child.key,
-            ...child.val()
-          });
-        });
-      }
-
-      allRequests.sort(
-        (a,b) => Number(b.createdAt || 0) -
-                 Number(a.createdAt || 0)
-      );
-
-      renderRequests();
-    },
-    error => {
-      console.error(error);
-      requestList.innerHTML =
-        '<div class="error">Unable to load records. Check Firebase Database Rules and admin access.</div>';
-    }
-  );
-}
-
-onAuthStateChanged(auth, user => {
-  if (!user) {
-    requestList.innerHTML =
-      '<div class="error">Please login with your authorized admin account.</div>';
-    if (stopListening) stopListening();
-    return;
-  }
-
-  startListening();
-});
-
-searchInput.addEventListener("input", renderRequests);
-statusFilter.addEventListener("change", renderRequests);
-refreshBtn.addEventListener("click", startListening);
-
 </script>
 
+<script type="module">
+import {initializeApp}
+from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+import {getAuth,onAuthStateChanged,signOut}
+from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+import {getDatabase,ref,get}
+from "https://www.gstatic.com/firebasejs/12.6.0/firebase-database.js";
+
+const firebaseConfig={
+ apiKey:"PASTE_YOUR_FIREBASE_API_KEY",
+ authDomain:"YOUR_PROJECT.firebaseapp.com",
+ databaseURL:"YOUR_DATABASE_URL",
+ projectId:"YOUR_PROJECT_ID",
+ storageBucket:"YOUR_PROJECT.firebasestorage.app",
+ messagingSenderId:"YOUR_SENDER_ID",
+ appId:"YOUR_APP_ID"
+};
+
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getDatabase(app);
+
+let users={};
+let deposits={};
+let withdrawals={};
+let methods={};
+let transactions={};
+let supports={};
+
+const $=id=>document.getElementById(id);
+const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+onAuthStateChanged(auth,async user=>{
+ if(!user){
+  location.replace("admin-login.html");
+  return;
+ }
+ try{
+  const admin=await get(ref(db,"adminUids/"+user.uid));
+  if(admin.val()!==true){
+   alert("Admin authorization failed.");
+   await signOut(auth);
+   location.replace("admin-login.html");
+   return;
+  }
+  $("loading").style.display="none";
+  $("app").style.display="block";
+  await loadData();
+ }catch(e){
+  $("loading").innerText="Access error: "+e.message;
+ }
+});
+
+async function read(path){
+ const s=await get(ref(db,path));
+ return s.val()||{};
+}
+
+async function loadData(){
+ try{
+  [users,deposits,withdrawals,methods,transactions,supports]=await Promise.all([
+   read("users"),
+   read("demoDepositRequests"),
+   read("demoWithdrawalRequests"),
+   read("demoDepositMethods"),
+   read("pointsHistory"),
+   read("supportChats")
+  ]);
+
+  $("total").innerText=Object.keys(users).length;
+  $("active").innerText=Object.values(users).filter(u=>u&&(u.status==="active"||u.active===true||u.isActive===true)).length;
+  $("depositTotal").innerText=Object.keys(deposits).length;
+  $("withdrawTotal").innerText=Object.keys(withdrawals).length;
+
+  renderUsers();
+  renderDeposits();
+  renderWithdrawals();
+  renderMethods();
+  renderTransactions();
+  renderSupport();
+ }catch(e){
+  alert("Data loading error: "+e.message);
+ }
+}
+
+function renderUsers(){
+ const q=$("userSearch").value.toLowerCase();
+ $("userRows").innerHTML=Object.entries(users).filter(([uid,u])=>
+  uid.toLowerCase().includes(q)||String(u?.email||"").toLowerCase().includes(q)
+ ).map(([uid,u])=>`
+ <tr><td>${esc(uid)}</td><td>${esc(u?.email||"-")}</td>
+ <td>${esc(u?.status||"Registered")}</td>
+ <td>${esc(u?.balance??u?.points??0)}</td></tr>
+ `).join("")||'<tr><td colspan="4">No users found</td></tr>';
+}
+
+function renderDeposits(){
+ $("depositRows").innerHTML=Object.entries(deposits).map(([id,r])=>`
+ <tr>
+ <td>${esc(id)}</td>
+ <td>${esc(r?.uid||r?.userId||"-")}</td>
+ <td>${esc(r?.amount??0)}</td>
+ <td>${esc(r?.status||"pending")}</td>
+ <td>${esc("Use a separately secured demo approval backend")}</td>
+ </tr>`).join("")||'<tr><td colspan="5">No requests</td></tr>';
+}
+
+function renderWithdrawals(){
+ $("withdrawRows").innerHTML=Object.entries(withdrawals).map(([id,r])=>`
+ <tr><td>${esc(id)}</td><td>${esc(r?.uid||r?.userId||"-")}</td>
+ <td>${esc(r?.amount??0)}</td><td>${esc(r?.status||"pending")}</td></tr>
+ `).join("")||'<tr><td colspan="4">No requests</td></tr>';
+}
+
+function renderMethods(){
+ $("methodRows").innerHTML=Object.entries(methods).map(([id,m])=>`
+ <tr><td>${esc(id)}</td><td>${esc(typeof m==="string"?m:JSON.stringify(m))}</td></tr>
+ `).join("")||'<tr><td colspan="2">No methods found</td></tr>';
+}
+
+function renderTransactions(){
+ let rows=[];
+ Object.entries(transactions).forEach(([uid,items])=>{
+  if(items&&typeof items==="object"){
+   Object.entries(items).forEach(([id,t])=>{
+    rows.push(`<tr><td>${esc(id)}</td><td>${esc(uid)}</td><td>${esc(t?.type||"-")}</td><td>${esc(t?.amount??0)}</td><td>${esc(t?.status||"-")}</td></tr>`);
+   });
+  }
+ });
+ $("transactionRows").innerHTML=rows.join("")||'<tr><td colspan="5">No records</td></tr>';
+}
+
+function renderSupport(){
+ $("supportRows").innerHTML=Object.entries(supports).map(([uid,messages])=>
+ `<tr><td>${esc(uid)}</td><td>${esc(messages&&typeof messages==="object"?Object.keys(messages).length:0)} messages</td></tr>`
+ ).join("")||'<tr><td colspan="2">No support messages</td></tr>';
+}
+
+window.adjustCredits=async function(){
+ alert("Test-credit changes are disabled until a trusted backend operation with server-side authorization is configured.");
+};
+
+window.logout=async function(){
+ if(!confirm("Logout from admin panel?"))return;
+ try{
+  await signOut(auth);
+  location.replace("admin-login.html");
+ }catch(e){alert(e.message)}
+};
+
+</script>
 </body>
 </html>
